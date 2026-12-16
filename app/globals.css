@@ -778,3 +778,15 @@ html{scroll-padding-top:125px}
 .audit-main>small{color:#858096;font:8px var(--mono);line-height:1.6;overflow-wrap:anywhere}
 .audit-list time{color:#858096;font:8px var(--mono);text-align:right;white-space:nowrap}
 @media(max-width:600px){.audit-filters{grid-template-columns:1fr}.audit-list article{grid-template-columns:30px minmax(0,1fr)}.audit-list time{grid-column:2;text-align:left}.audit-main>small{font-size:7px}}
+
+/* Gate activity tools retain the summit's navy / blue / magenta system. */
+.checkin-activity-meta{display:block;margin-top:7px;color:#818ca0;font:8px var(--mono);letter-spacing:.04em}
+.checkin-activity-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.checkin-activity-actions button{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid #dce5f2;background:#fff;color:#1755d1;font:8px var(--mono);letter-spacing:.08em;cursor:pointer}
+.checkin-activity-actions button:hover:not(:disabled){border-color:#ed0bb8;color:#4d0c68}
+.checkin-activity-actions button:disabled{opacity:.45;cursor:not-allowed}
+.checkin-activity-search{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:0 12px;border:1px solid #dce5f2;background:#fff;color:#74839a}
+.checkin-activity-search:focus-within{border-color:#1755d1;box-shadow:0 0 0 3px rgba(23,85,209,.08)}
+.checkin-activity-search input{width:100%;min-width:0;padding:12px 0;border:0;outline:0;background:transparent;color:#10112f;font:11px var(--sans)}
+.checkin-activity-search input::placeholder{color:#9aa5b7}
+@media(max-width:560px){.checkin-activity-actions{width:100%}.checkin-activity-actions button{flex:1;justify-content:center}.checkin-activity-meta{line-height:1.7}}
