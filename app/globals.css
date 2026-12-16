@@ -700,3 +700,20 @@ html{scroll-padding-top:125px}
 .admin-filter-panel{grid-template-columns:minmax(210px,1.6fr) repeat(4,minmax(132px,1fr)) auto}
 @media(max-width:1050px){.admin-filter-panel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.admin-filter-panel{grid-template-columns:1fr 1fr}.admin-filter-panel .admin-search{grid-column:1/-1}.admin-filter-panel .admin-filter-reset{grid-column:1/-1}}
+
+.checkin-activity{margin-top:34px;padding-top:24px;border-top:1px solid #e5dfed}
+.checkin-activity-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.checkin-activity-head h2{display:flex;align-items:center;gap:8px;margin:9px 0 0;color:#10112f;font:800 19px var(--display);letter-spacing:-.04em}
+.checkin-activity-head h2 svg{color:#4d0c68}
+.checkin-activity-head>button{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid #ded8e9;background:#fff;color:#514d67;font:8px var(--mono);letter-spacing:.08em;cursor:pointer}
+.checkin-activity-head>button:disabled{opacity:.5;cursor:not-allowed}
+.checkin-activity-list{display:grid;border:1px solid #e5dfed;background:#fff}
+.checkin-activity-list article{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:13px;border-bottom:1px solid #eeeaf4}
+.checkin-activity-list article:last-child{border-bottom:0}
+.checkin-activity-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#eaf7e8;color:#267c27}
+.checkin-activity-list article>div{display:grid;gap:4px;min-width:0}
+.checkin-activity-list b{color:#17162f;font:700 11px var(--display)}
+.checkin-activity-list small{color:#77738b;font:8px var(--mono);letter-spacing:.04em;overflow-wrap:anywhere}
+.checkin-activity-list time{color:#77738b;font:8px var(--mono);text-align:right}
+.checkin-activity-empty{padding:16px;border:1px dashed #ded8e9;color:#77738b;font-size:10px;line-height:1.7}
+@media(max-width:560px){.checkin-activity-head{align-items:flex-start;flex-direction:column}.checkin-activity-list article{grid-template-columns:28px 1fr}.checkin-activity-list time{grid-column:2;text-align:left}}
