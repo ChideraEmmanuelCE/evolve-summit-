@@ -925,3 +925,16 @@ html{scroll-padding-top:125px}
 @media(max-width:760px){.programme-session-card{grid-template-columns:64px minmax(0,1fr)}.programme-session-actions{grid-column:2;grid-template-columns:minmax(0,1fr) auto;align-items:end}.programme-session-actions label{max-width:180px}}
 @media(max-width:600px){.programme-toolbar,.programme-list-head{align-items:flex-start;flex-direction:column}.programme-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.programme-filters{grid-template-columns:1fr}.programme-form{grid-template-columns:1fr;padding:16px}.programme-field.wide,.programme-form-head,.programme-form-foot{grid-column:1}.programme-form-foot{align-items:flex-start;flex-direction:column}.programme-form-foot .admin-action{width:100%}.programme-session-card{grid-template-columns:1fr;gap:10px;padding:15px}.programme-time{flex-direction:row;align-items:baseline;gap:9px}.programme-session-actions{grid-column:1;grid-template-columns:1fr 1fr}.programme-session-actions label{max-width:none}.programme-list-head>span{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.programme-page *{scroll-behavior:auto!important}}
+
+
+@media print{
+ body{background:#fff!important}
+ .programme-page .admin-top,.programme-page .admin-lock,.programme-page .programme-toolbar .admin-actions,.programme-page .programme-form,.programme-page .programme-filters,.programme-page .programme-session-actions,.programme-page .admin-list-foot,.programme-page .programme-conflict-banner{display:none!important}
+ .programme-page .admin-shell{width:100%!important;max-width:none!important;padding:0!important}
+ .programme-page .admin-heading{margin:0 0 18px!important}
+ .programme-page .programme-session-card{break-inside:avoid;grid-template-columns:65px 1fr!important;border:1px solid #bbb!important;box-shadow:none!important}
+ .programme-page .programme-metrics{grid-template-columns:repeat(4,1fr)!important}
+ .programme-page .programme-session-list{gap:8px!important}
+ .programme-page .programme-time b,.programme-page .programme-session-content h3{color:#111!important}
+ .programme-page .programme-session-content p,.programme-page .programme-session-meta{color:#333!important}
+}
