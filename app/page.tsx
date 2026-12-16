@@ -166,7 +166,7 @@ export default function Home() {
     </section>
 
     <section data-reveal className="partners">
-      <div className="section-label light"><span>08</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>The future is<br/><em>built together.</em></h2><p>Join the team shaping a practical, ambitious gathering for Africa’s next generation of business builders.</p></div><div className="partner-links"><a data-reveal href="#contact"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a data-reveal href="#contact"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a data-reveal href="#contact"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
+      <div className="section-label light"><span>08</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>The future is<br/><em>built together.</em></h2><p>Join the team shaping a practical, ambitious gathering for Africa’s next generation of business builders.</p></div><div className="partner-links"><a data-reveal href="/get-involved?type=sponsor"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a data-reveal href="/get-involved?type=partner"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a data-reveal href="/get-involved?type=volunteer"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
     </section>
 
     <section data-reveal className="faq section-shell">
@@ -181,7 +181,7 @@ export default function Home() {
           <span className="footer-organiser">ORGANISED BY<br/><b>BLUE HORIZON ORGANIZATION</b></span>
         </div>
         <div className="footer-column"><span className="footer-heading">EXPLORE</span><a href="#summit">The summit</a><a href="#experience">The experience</a><a href="#programme">Programme</a><a href="#speakers">Speakers</a><a href="#tickets">Ticket options</a></div>
-        <div className="footer-column"><span className="footer-heading">GET INVOLVED</span><a href="#tickets">Attend the summit</a><a href="#contact">Sponsor the summit</a><a href="#contact">Become a partner</a><a href="#contact">Volunteer with us</a></div>
+        <div className="footer-column"><span className="footer-heading">GET INVOLVED</span><a href="#tickets">Attend the summit</a><a href="/get-involved?type=sponsor">Sponsor the summit</a><a href="/get-involved?type=partner">Become a partner</a><a href="/get-involved?type=volunteer">Volunteer with us</a></div>
         <div className="footer-event-column"><span className="footer-heading">EVENT DETAILS</span><div className="footer-event-detail"><small>WHEN</small><b>March 2027</b><span>Exact date to be announced</span></div><div className="footer-event-detail"><small>WHERE</small><b>Nigeria</b><span>Venue to be announced</span></div><a href="#tickets" className="footer-event-cta">EXPLORE TICKETS <ArrowUpRight size={15}/></a></div>
       </div>
       <div className="footer-statement">BUILDING<br/><em>BEYOND SURVIVAL.</em></div>
