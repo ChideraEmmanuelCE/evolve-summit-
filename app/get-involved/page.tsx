@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Handshake, HeartHandshake, Building2 } from "lucide-react";
 type Kind="sponsor"|"partner"|"volunteer";
@@ -10,6 +10,7 @@ const choices:{id:Kind;title:string;intro:string;icon:typeof Building2;points:st
 ];
 export default function GetInvolvedPage(){
  const [kind,setKind]=useState<Kind>("sponsor");
+ useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("type");if(requested==="sponsor"||requested==="partner"||requested==="volunteer")setKind(requested);},[]);
  const [name,setName]=useState("");const [organization,setOrganization]=useState("");const [email,setEmail]=useState("");const [phone,setPhone]=useState("");const [website,setWebsite]=useState("");const [message,setMessage]=useState("");
  const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [reference,setReference]=useState("");
  async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setError("");setReference("");try{const r=await fetch("/api/applications",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({application_type:kind,contact_name:name,organization,email,phone,website,message})});const data=await r.json();if(!r.ok)throw new Error(data.error||"We could not submit your enquiry.");setReference(data.reference||"Received");setName("");setOrganization("");setEmail("");setPhone("");setWebsite("");setMessage("");}catch(err){setError(err instanceof Error?err.message:"Submission failed.");}finally{setBusy(false);}}
