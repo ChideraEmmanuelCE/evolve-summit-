@@ -14,8 +14,9 @@ export async function PATCH(request:NextRequest){
  try{const body=await request.json();const id=typeof body.id==="string"?body.id:"";const status=typeof body.status==="string"?body.status:"";const internal_notes=typeof body.internal_notes==="string"?body.internal_notes.trim().slice(0,3000):undefined;
  if(!/^[0-9a-f-]{36}$/i.test(id)||!["received","reviewing","shortlisted","contacted","declined"].includes(status))return NextResponse.json({error:"Invalid application update."},{status:400});
  const payload:Record<string,string>={status};if(internal_notes!==undefined)payload.internal_notes=internal_notes;
- const rows=await supabaseRequest<Array<{id:string}>>(`summit_applications?id=eq.${encodeURIComponent(id)}&select=id`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(payload)});
+ const rows=await supabaseRequest<Array<{id:string;application_type:string;contact_name:string}>>(`summit_applications?id=eq.${encodeURIComponent(id)}&select=id,application_type,contact_name`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(payload)});
  if(!rows.length)return NextResponse.json({error:"Application not found."},{status:404});
+ try{await supabaseRequest("event_operation_logs",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({application_id:rows[0].id,attendee_name:rows[0].contact_name,action:"application_status_updated",details:{application_type:rows[0].application_type,status}})});}catch(logError){console.error("Application decision audit log could not be written",logError);}
  return NextResponse.json({ok:true});
  }catch(error){console.error("Admin application update failed",error);return NextResponse.json({error:"Could not update application."},{status:500});}
 }
