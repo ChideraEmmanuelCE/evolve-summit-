@@ -1,9 +1,10 @@
 create table if not exists public.event_operation_logs (
   id uuid primary key default gen_random_uuid(),
   registration_id uuid references public.event_registrations(id) on delete set null,
+  application_id uuid references public.summit_applications(id) on delete set null,
   reference text,
   attendee_name text,
-  action text not null check (action in ('checked_in','registration_cancelled','attendee_updated')),
+  action text not null check (action in ('checked_in','registration_cancelled','attendee_updated','application_status_updated')),
   details jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
