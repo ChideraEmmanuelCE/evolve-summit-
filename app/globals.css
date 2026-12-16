@@ -938,3 +938,8 @@ html{scroll-padding-top:125px}
  .programme-page .programme-time b,.programme-page .programme-session-content h3{color:#111!important}
  .programme-page .programme-session-content p,.programme-page .programme-session-meta{color:#333!important}
 }
+
+
+.programme-conflict-banner ul{display:grid;gap:6px;margin:10px 0 0;padding-left:17px;color:#79535a;font-size:10px;line-height:1.6}
+.programme-conflict-banner li strong{color:#63323b}
+.programme-conflict-banner small{display:block;margin-top:8px;color:#79535a;font:8px var(--mono)}
