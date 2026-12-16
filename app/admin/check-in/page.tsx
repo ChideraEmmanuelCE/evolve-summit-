@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ScanLine, CheckCircle2, XCircle, RefreshCw, RotateCcw, ShieldCheck, Clock3 } from "lucide-react";
-type Attendee={reference:string;full_name:string;ticket_type:string;payment_status:string;status:string;checked_in_at:string|null};\ntype Activity={id:string;reference:string|null;attendee_name:string|null;action:string;created_at:string;details:Record<string,unknown>};
+type Attendee={reference:string;full_name:string;ticket_type:string;payment_status:string;status:string;checked_in_at:string|null};
+type Activity={id:string;reference:string|null;attendee_name:string|null;action:string;created_at:string;details:Record<string,unknown>};
 export default function CheckInPage(){
  const [token,setToken]=useState("");
  const [reference,setReference]=useState("");
@@ -10,7 +11,10 @@ export default function CheckInPage(){
  const [error,setError]=useState("");
  const [message,setMessage]=useState("");
  const [busy,setBusy]=useState(false);
- const [already,setAlready]=useState(false);\n const [activity,setActivity]=useState<Activity[]>([]);\n const [activityError,setActivityError]=useState("");\n const [activityBusy,setActivityBusy]=useState(false);
+ const [already,setAlready]=useState(false);
+ const [activity,setActivity]=useState<Activity[]>([]);
+ const [activityError,setActivityError]=useState("");
+ const [activityBusy,setActivityBusy]=useState(false);
  async function loadActivity(){
   if(!token.trim())return;
   setActivityBusy(true);setActivityError("");
