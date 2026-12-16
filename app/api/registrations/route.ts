@@ -21,13 +21,15 @@ export async function POST(request: NextRequest) {
     const email = clean(body.email, 254).toLowerCase();
     const phone = clean(body.phone, 30);
     const ticket_type = clean(body.ticket_type, 20).toLowerCase();
+    const consentAccepted = body.privacy_consent === true && body.terms_accepted === true;
+    if (!consentAccepted) return NextResponse.json({ error: "Please read the privacy notice and accept the event terms before submitting." }, { status: 400 });
     if (full_name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, "").length < 7 || !(ticket_type in ticketPrices)) {
       return NextResponse.json({ error: "Please provide a valid name, email, phone number and ticket selection." }, { status: 400 });
     }
     const reference = `EBS27-${crypto.randomUUID().replace(/-/g, "").slice(0, 10).toUpperCase()}`;
     const rows = await supabaseRequest<Array<{ id: string; reference: string }>>("event_registrations?select=id,reference", {
       method: "POST", headers: { Prefer: "return=representation" },
-      body: JSON.stringify({ reference, full_name, email, phone, ticket_type, ticket_price_ngn: ticketPrices[ticket_type], status: "pending", payment_status: "unpaid" })
+      body: JSON.stringify({ reference, full_name, email, phone, ticket_type, ticket_price_ngn: ticketPrices[ticket_type], status: "pending", payment_status: "unpaid", privacy_notice_version: "2026-12", privacy_acknowledged_at: new Date().toISOString(), terms_version: "2026-12", terms_accepted_at: new Date().toISOString() })
     });
     const registration = rows[0];
     let ticketQr: string | null = null;
