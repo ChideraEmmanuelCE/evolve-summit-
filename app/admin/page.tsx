@@ -33,7 +33,7 @@ export default function AdminPage() {
   function exportCsv() {
     const columns: Array<keyof Registration> = ["reference", "full_name", "email", "phone", "ticket_type", "ticket_price_ngn", "status", "payment_status", "checked_in_at", "created_at"];
     const quote = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
-    const csv = [columns.join(","), ...rows.map(row => columns.map(column => quote(row[column])).join(","))].join("\\r\\n");
+    const csv = [columns.join(","), ...rows.map(row => columns.map(column => quote(row[column])).join(","))].join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
