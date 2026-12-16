@@ -14,6 +14,8 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const reference = typeof body.reference === "string" ? body.reference.trim().toUpperCase().slice(0, 40) : "";
+    const operatorName = typeof body.operator_name === "string" ? body.operator_name.trim().replace(/[<>]/g, "").slice(0, 100) : "";
+    if (operatorName.length < 2) return NextResponse.json({ error: "Enter the gate operator name or staff label before checking in an attendee." }, { status: 400 });
     if (!/^EBS27-[A-F0-9]{10}$/.test(reference)) return NextResponse.json({ error: "Enter a valid attendee reference." }, { status: 400 });
     const found = await supabaseRequest<Attendee[]>(`event_registrations?select=id,reference,full_name,ticket_type,payment_status,status,checked_in_at&reference=eq.${encodeURIComponent(reference)}&limit=1`);
     const attendee = found[0];
@@ -35,7 +37,7 @@ export async function POST(request: NextRequest) {
           reference: attendee.reference,
           attendee_name: attendee.full_name,
           action: "checked_in",
-          details: { ticket_type: attendee.ticket_type }
+          details: { ticket_type: attendee.ticket_type, operator_name: operatorName }
         })
       });
     } catch (logError) {
