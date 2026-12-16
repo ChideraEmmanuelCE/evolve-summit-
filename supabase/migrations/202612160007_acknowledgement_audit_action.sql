@@ -1,0 +1,4 @@
+alter table public.event_operation_logs drop constraint if exists event_operation_logs_action_check;
+alter table public.event_operation_logs
+  add constraint event_operation_logs_action_check
+  check (action in ('checked_in','registration_cancelled','attendee_updated','application_status_updated','acknowledgement_resent'));
