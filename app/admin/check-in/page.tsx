@@ -66,7 +66,7 @@ export default function CheckInPage(){
  async function loadActivity(){
   if(!token.trim())return;
   setActivityBusy(true);setActivityError("");
-  try{const r=await fetch("/api/admin/activity",{headers:{Authorization:`Bearer ${token}`},cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load gate activity.");setActivity(d.activity||[]);}
+  try{const r=await fetch("/api/admin/gate-activity",{headers:{Authorization:`Bearer ${token}`},cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load gate activity.");setActivity(d.activity||[]);}
   catch(e){setActivityError(e instanceof Error?e.message:"Activity unavailable.");}
   finally{setActivityBusy(false);}
  }
