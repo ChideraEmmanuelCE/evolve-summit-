@@ -696,3 +696,7 @@ html{scroll-padding-top:125px}
 .admin-status.confirmed{background:#eaf7e8;color:#267c27}
 @media(max-width:850px){.admin-inline-edit{grid-template-columns:1fr 1fr}.admin-inline-edit>div{grid-column:1/-1}}
 @media(max-width:560px){.admin-inline-edit{grid-template-columns:1fr}.admin-inline-edit>div{grid-column:auto}.admin-row-actions{flex-wrap:wrap}}
+
+.admin-filter-panel{grid-template-columns:minmax(210px,1.6fr) repeat(4,minmax(132px,1fr)) auto}
+@media(max-width:1050px){.admin-filter-panel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.admin-filter-panel{grid-template-columns:1fr 1fr}.admin-filter-panel .admin-search{grid-column:1/-1}.admin-filter-panel .admin-filter-reset{grid-column:1/-1}}
