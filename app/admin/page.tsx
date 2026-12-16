@@ -30,19 +30,17 @@ export default function AdminPage() {
   const [editEmail, setEditEmail] = useState("");
   const [editPhone, setEditPhone] = useState("");
 
-  async function exportCsv() {
-    setError("");
-    try {
-      const response = await fetch("/api/admin/export", { headers: { Authorization: `Bearer ${token}` } });
-      if (!response.ok) { const result = await response.json(); throw new Error(result.error || "Export failed."); }
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = "evolve-summit-attendees.csv";
-      anchor.click();
-      URL.revokeObjectURL(url);
-    } catch (e) { setError(e instanceof Error ? e.message : "Export failed."); }
+  function exportCsv() {
+    const columns: Array<keyof Registration> = ["reference", "full_name", "email", "phone", "ticket_type", "ticket_price_ngn", "status", "payment_status", "checked_in_at", "created_at"];
+    const quote = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+    const csv = [columns.join(","), ...rows.map(row => columns.map(column => quote(row[column])).join(","))].join("\\r\\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "evolve-summit-attendees-filtered.csv";
+    anchor.click();
+    URL.revokeObjectURL(url);
   }
   async function updateAttendee(id: string, payload: Record<string, string>) {
     setError("");
