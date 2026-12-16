@@ -173,6 +173,19 @@ export default function Home() {
       <div className="section-label"><span>09</span><b>GOOD TO KNOW</b></div><div className="faq-layout"><h2>Questions.<br/><span>Clear answers.</span></h2><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i} aria-controls={`faq-answer-${i}`}><span>{q}</span>{faqOpen===i?<Minus/>:<Plus/>}</button>{faqOpen===i&&<p id={`faq-answer-${i}`}>{a}</p>}</div>)}</div></div>
     </section>
 
-    <footer id="contact"><div className="footer-main"><a className="brand footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={24} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a><div className="footer-statement">BUILDING<br/><em>BEYOND SURVIVAL.</em></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={16}/></a></div><div className="footer-bottom"><span>© 2027 EVOLVE BUSINESS SUMMIT</span><span>ORGANISED BY BLUE HORIZON ORGANIZATION</span><span>MARCH 2027 · NIGERIA</span></div></footer>
+    <footer id="contact" className="site-footer">
+      <div className="footer-main">
+        <div className="footer-brand-column">
+          <a className="brand footer-brand" href="#top" aria-label="EVOLVE Business Summit home"><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={24} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a>
+          <p className="footer-description">A gathering for people ready to move beyond survival, build with intention and shape what comes next.</p>
+          <span className="footer-organiser">ORGANISED BY<br/><b>BLUE HORIZON ORGANIZATION</b></span>
+        </div>
+        <div className="footer-column"><span className="footer-heading">EXPLORE</span><a href="#summit">The summit</a><a href="#experience">The experience</a><a href="#programme">Programme</a><a href="#speakers">Speakers</a><a href="#tickets">Ticket options</a></div>
+        <div className="footer-column"><span className="footer-heading">GET INVOLVED</span><a href="#tickets">Attend the summit</a><a href="#contact">Sponsor the summit</a><a href="#contact">Become a partner</a><a href="#contact">Volunteer with us</a></div>
+        <div className="footer-event-column"><span className="footer-heading">EVENT DETAILS</span><div className="footer-event-detail"><small>WHEN</small><b>March 2027</b><span>Exact date to be announced</span></div><div className="footer-event-detail"><small>WHERE</small><b>Nigeria</b><span>Venue to be announced</span></div><a href="#tickets" className="footer-event-cta">EXPLORE TICKETS <ArrowUpRight size={15}/></a></div>
+      </div>
+      <div className="footer-statement">BUILDING<br/><em>BEYOND SURVIVAL.</em></div>
+      <div className="footer-bottom"><span>© 2027 EVOLVE BUSINESS SUMMIT</span><span>ALL EVENT DETAILS SUBJECT TO OFFICIAL CONFIRMATION</span><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={16}/></a></div>
+    </footer>
   </main>;
 }
