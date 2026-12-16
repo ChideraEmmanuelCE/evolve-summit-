@@ -40,7 +40,7 @@ export default function Home() {
   return <main id="top">
     <div className="utility-bar"><span><i/> INAUGURAL EDITION · MARCH 2027 · NIGERIA</span><span className="utility-right">ORGANISED BY BLUE HORIZON ORGANIZATION</span></div>
     <header className="site-header">
-      <a className="brand" href="#top" aria-label="EVOLVE Business Summit home"><span className="brand-symbol">E<span>/</span></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a>
+      <a className="brand" href="#top" aria-label="EVOLVE Business Summit home"><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={24} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a>
       <nav className={menuOpen ? "main-nav is-open" : "main-nav"}>{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}<a className="header-cta" href="#tickets" onClick={()=>setMenuOpen(false)}>Explore tickets <ArrowUpRight size={15}/></a></nav>
       <button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X/> : <Menu/>}</button>
     </header>
@@ -50,10 +50,10 @@ export default function Home() {
       <div className="hero-meta"><span>01 / THE GATHERING</span><span>FOR PEOPLE BUILDING WHAT COMES NEXT</span></div>
       <div className="hero-main">
         <div className="hero-copy">
-          <p className="eyebrow"><span/> A BUSINESS SUMMIT FOR THE NEXT CHAPTER</p>
+          <p className="eyebrow"><span/> EVOLVE BUSINESS SUMMIT / 2027</p>
           <h1>BUILDING<br/><em>BEYOND</em><br/>SURVIVAL<span className="blue-period">.</span></h1>
           <div className="hero-bottom">
-            <p>One room. New perspectives. Practical ideas for building businesses, careers and communities that can go further.</p>
+            <p>A gathering for people ready to move beyond survival, build with intention and shape what comes next.</p>
             <a href="#summit" className="discover-link"><span>DISCOVER EVOLVE</span><ArrowDownRight size={19}/></a>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function Home() {
           <div className="year-mark">27<span>’</span></div>
           <div className="side-rule"/>
           <div className="event-facts"><div><CalendarDays/><span><b>March 2027</b><small>Exact date to be announced</small></span></div><div><MapPin/><span><b>Nigeria</b><small>Venue to be announced</small></span></div></div>
-          <div className="side-bottom">THINK CLEARER. BUILD STRONGER.</div>
+          <div className="side-bottom">BUILDING BEYOND SURVIVAL.</div>
         </aside>
       </div>
       <div className="hero-foot"><span>IDEAS INTO ACTION</span><span className="hero-foot-line"/><span>PEOPLE INTO POSSIBILITIES</span><span className="hero-foot-line"/><span>BUILT FOR WHAT'S NEXT</span></div>
@@ -70,7 +70,7 @@ export default function Home() {
 
     <section data-reveal className="intro section-shell" id="summit">
       <div className="section-label"><span>01</span><b>WHY WE GATHER</b></div>
-      <div className="intro-content"><p className="eyebrow blue">A DIFFERENT KIND OF BUSINESS SUMMIT</p><h2>Survival got us here.<br/><span>Growth takes intention.</span></h2><div className="intro-lower"><p>Across Africa, brilliant people are building with limited resources, uncertain systems and relentless pressure. EVOLVE creates space to pause, learn from one another and leave with a clearer way forward.</p><div className="intro-note"><span>THE NEXT CHAPTER</span><b>Starts with<br/>a decision.</b><ArrowUpRight/></div></div></div>
+      <div className="intro-content"><p className="eyebrow blue">A DIFFERENT KIND OF BUSINESS SUMMIT</p><h2>We have learned to survive.<br/><span>Now it is time to build.</span></h2><div className="intro-lower"><p>Across Africa, brilliant people are building with limited resources, uncertain systems and relentless pressure. EVOLVE creates space to pause, learn from one another and leave with a clearer way forward.</p><div className="intro-note"><span>THE NEXT CHAPTER</span><b>Starts with<br/>a decision.</b><ArrowUpRight/></div></div></div>
     </section>
 
     <section data-reveal className="statement">
@@ -79,7 +79,7 @@ export default function Home() {
     </section>
 
     <section data-reveal className="experience section-shell" id="experience">
-      <div className="section-heading"><div><div className="section-label"><span>02</span><b>WHAT YOU TAKE HOME</b></div><h2>Make the room<br/><span>work for you.</span></h2></div><p>Not just inspiration. A sharper perspective, practical knowledge and relationships that can move your next step forward.</p></div>
+      <div className="section-heading"><div><div className="section-label"><span>02</span><b>WHAT YOU TAKE HOME</b></div><h2>Make the room<br/><span>work for you.</span></h2></div><p>A focused experience built around perspective, practical business knowledge and relationships that can help turn ambition into progress.</p></div>
       <div className="benefit-grid">
         <article data-reveal className="benefit-card"><div className="benefit-top"><span>01 / PERSPECTIVE</span><Lightbulb/></div><div className="benefit-index">01</div><h3>Think<br/>differently.</h3><p>Challenge familiar assumptions and see new possibilities in the work ahead.</p><ArrowUpRight className="benefit-arrow"/></article>
         <article data-reveal className="benefit-card benefit-blue"><div className="benefit-top"><span>02 / PRACTICE</span><MoveUpRight/></div><div className="benefit-index">02</div><h3>Build<br/>smarter.</h3><p>Explore business systems, sales, marketing and useful applications of AI.</p><ArrowUpRight className="benefit-arrow"/></article>
@@ -88,12 +88,12 @@ export default function Home() {
     </section>
 
     <section data-reveal className="programme" id="programme">
-      <div className="programme-shell"><div className="section-label light"><span>03</span><b>THE SUMMIT EXPERIENCE</b></div><div className="programme-layout"><div className="programme-intro"><p className="eyebrow">ONE DAY. FRESH PERSPECTIVES.</p><h2>From ideas<br/>to <em>action.</em></h2><p>A full-day experience designed to move from big-picture thinking to practical next steps. The final running order will be published when speakers and venue are confirmed.</p><a href="#tickets" className="outline-link">Explore ticket options <ArrowUpRight size={16}/></a></div><div className="programme-list">{[["09:00","Arrive & connect","Meet the room, find your people and set an intention for the day."],["SESSION 01","Learn & challenge","Keynotes and panel conversations on the realities of building."],["SESSION 02","Build & apply","Practical masterclasses on systems, sales, marketing and AI."],["CLOSE","Connect & move forward","Turn useful insights into relationships and next steps."]].map(([time,title,desc],i)=><div data-reveal className="programme-row" key={time}><span>{time}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="programme-count">0{i+1}</span></div>)}</div></div></div>
+      <div className="programme-shell"><div className="section-label light"><span>03</span><b>THE SUMMIT EXPERIENCE</b></div><div className="programme-layout"><div className="programme-intro"><p className="eyebrow">ONE DAY. NEW POSSIBILITIES.</p><h2>From ideas<br/>to <em>action.</em></h2><p>A full-day programme moving from bold ideas to useful execution. Session details and timings will be confirmed with the speaker lineup and venue.</p><a href="#tickets" className="outline-link">Explore ticket options <ArrowUpRight size={16}/></a></div><div className="programme-list">{[["09:00","Arrive & connect","Meet the room, find your people and set an intention for the day."],["SESSION 01","Learn & challenge","Keynotes and panel conversations on the realities of building."],["SESSION 02","Build & apply","Practical masterclasses on systems, sales, marketing and AI."],["CLOSE","Connect & move forward","Turn useful insights into relationships and next steps."]].map(([time,title,desc],i)=><div data-reveal className="programme-row" key={time}><span>{time}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="programme-count">0{i+1}</span></div>)}</div></div></div>
     </section>
 
     <section data-reveal className="voices section-shell">
       <div className="voices-art"><div className="voices-art-top"><span>THE PEOPLE</span><span>THE IDEAS</span></div><div className="voices-letters">VO<br/>ICES<span>.</span></div><div className="voices-art-bottom"><span>EVOLVE BUSINESS SUMMIT</span><span>2027 / NIGERIA</span></div></div>
-      <div className="voices-copy"><div className="section-label"><span>04</span><b>THE VOICES</b></div><p className="eyebrow blue">GOOD IDEAS NEED GOOD CONVERSATIONS</p><h2>Learn from<br/><span>the doers.</span></h2><p>Expect honest insight from people building businesses, leading teams and shaping what comes next. Confirmed speakers and facilitators will be announced here.</p><div className="voice-types"><span><Mic2/> KEYNOTE SPEAKERS</span><span><Users/> PANEL CONVERSATIONS</span><span><Lightbulb/> MASTERCLASS LEADERS</span></div><small>LINEUP TO BE ANNOUNCED</small></div>
+      <div className="voices-copy"><div className="section-label"><span>04</span><b>THE VOICES</b></div><p className="eyebrow blue">GOOD IDEAS NEED GOOD CONVERSATIONS</p><h2>Learn from<br/><span>the doers.</span></h2><p>The summit will bring together experienced founders, operators and professionals for honest conversations about building, leading and creating lasting value. Confirmed names will be published here.</p><div className="voice-types"><span><Mic2/> KEYNOTE SPEAKERS</span><span><Users/> PANEL CONVERSATIONS</span><span><Lightbulb/> MASTERCLASS LEADERS</span></div><small>LINEUP TO BE ANNOUNCED</small></div>
     </section>
 
     <section data-reveal className="tickets section-shell" id="tickets">
@@ -103,13 +103,13 @@ export default function Home() {
     </section>
 
     <section data-reveal className="partners">
-      <div className="section-label light"><span>06</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>Progress is<br/>a <em>team sport.</em></h2><p>Help create a room where Africa's next generation of business builders can learn, connect and move forward.</p></div><div className="partner-links"><a data-reveal href="#contact"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a data-reveal href="#contact"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a data-reveal href="#contact"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
+      <div className="section-label light"><span>06</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>The future is<br/><em>built together.</em></h2><p>Join the team shaping a practical, ambitious gathering for Africa’s next generation of business builders.</p></div><div className="partner-links"><a data-reveal href="#contact"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a data-reveal href="#contact"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a data-reveal href="#contact"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
     </section>
 
     <section data-reveal className="faq section-shell">
       <div className="section-label"><span>07</span><b>GOOD TO KNOW</b></div><div className="faq-layout"><h2>Questions.<br/><span>Clear answers.</span></h2><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i}><span>{q}</span>{faqOpen===i?<Minus/>:<Plus/>}</button>{faqOpen===i&&<p>{a}</p>}</div>)}</div></div>
     </section>
 
-    <footer id="contact"><div className="footer-main"><a className="brand footer-brand" href="#top"><span className="brand-symbol">E<span>/</span></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a><div className="footer-statement">BUILDING<br/><em>BEYOND SURVIVAL.</em></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={16}/></a></div><div className="footer-bottom"><span>© 2027 EVOLVE BUSINESS SUMMIT</span><span>ORGANISED BY BLUE HORIZON ORGANIZATION</span><span>MARCH 2027 · NIGERIA</span></div></footer>
+    <footer id="contact"><div className="footer-main"><a className="brand footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={24} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a><div className="footer-statement">BUILDING<br/><em>BEYOND SURVIVAL.</em></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={16}/></a></div><div className="footer-bottom"><span>© 2027 EVOLVE BUSINESS SUMMIT</span><span>ORGANISED BY BLUE HORIZON ORGANIZATION</span><span>MARCH 2027 · NIGERIA</span></div></footer>
   </main>;
 }
