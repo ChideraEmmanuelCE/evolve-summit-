@@ -42,6 +42,22 @@ export async function POST(request: NextRequest) {
       console.error("Admin acknowledgement resend failed", await response.text());
       return NextResponse.json({ error: "The email provider could not send the acknowledgement. Check the sender configuration and try again." }, { status: 502 });
     }
+    try {
+      const recipientDomain = attendee.email.split("@")[1]?.toLowerCase() || "unknown";
+      await supabaseRequest("event_operation_logs", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({
+          registration_id: attendee.id,
+          reference: attendee.reference,
+          attendee_name: attendee.full_name,
+          action: "acknowledgement_resent",
+          details: { recipient_domain: recipientDomain, ticket_type: attendee.ticket_type, actor: "organiser" }
+        })
+      });
+    } catch (logError) {
+      console.error("Acknowledgement resend audit log could not be written", logError);
+    }
     return NextResponse.json({ ok: true, message: `Acknowledgement sent to ${attendee.email}.` });
   } catch (error) {
     console.error("Admin acknowledgement resend failed", error);
