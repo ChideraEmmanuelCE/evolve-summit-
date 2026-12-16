@@ -37,6 +37,12 @@ export default function Home() {
   }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
   return <main id="top">
     <div className="utility-bar"><span><i/> INAUGURAL EDITION · MARCH 2027 · NIGERIA</span><span className="utility-right">ORGANISED BY BLUE HORIZON ORGANIZATION</span></div>
     <header className="site-header">
@@ -107,7 +113,7 @@ export default function Home() {
     </section>
 
     <section data-reveal className="faq section-shell">
-      <div className="section-label"><span>07</span><b>GOOD TO KNOW</b></div><div className="faq-layout"><h2>Questions.<br/><span>Clear answers.</span></h2><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i}><span>{q}</span>{faqOpen===i?<Minus/>:<Plus/>}</button>{faqOpen===i&&<p>{a}</p>}</div>)}</div></div>
+      <div className="section-label"><span>07</span><b>GOOD TO KNOW</b></div><div className="faq-layout"><h2>Questions.<br/><span>Clear answers.</span></h2><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i} aria-controls={`faq-answer-${i}`}><span>{q}</span>{faqOpen===i?<Minus/>:<Plus/>}</button>{faqOpen===i&&<p id={`faq-answer-${i}`}>{a}</p>}</div>)}</div></div>
     </section>
 
     <footer id="contact"><div className="footer-main"><a className="brand footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={24} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a><div className="footer-statement">BUILDING<br/><em>BEYOND SURVIVAL.</em></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={16}/></a></div><div className="footer-bottom"><span>© 2027 EVOLVE BUSINESS SUMMIT</span><span>ORGANISED BY BLUE HORIZON ORGANIZATION</span><span>MARCH 2027 · NIGERIA</span></div></footer>
