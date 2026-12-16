@@ -500,3 +500,14 @@ html{scroll-padding-top:125px}
 }
 @media(max-width:380px){.dynamic-island .island-status{display:none}.dynamic-island .brand{gap:6px}}
 @media(prefers-reduced-motion:reduce){.dynamic-island,.dynamic-island .main-nav{transition:none}}
+
+
+/* Final navigation layering and interaction corrections */
+.dynamic-island .main-nav{z-index:102}
+.dynamic-island .brand,.dynamic-island .menu-button{position:relative;z-index:103}
+.nav-scrim{display:block;position:fixed;inset:0;z-index:90;width:100%;height:100%;border:0;padding:0;background:rgba(5,6,38,.42);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);cursor:default}
+.dynamic-island .nav-scrim{display:none}
+.dynamic-island .main-nav{z-index:102}
+.dynamic-island .menu-button:focus-visible,.dynamic-island .main-nav a:focus-visible,.brand:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+@media(max-width:700px){.dynamic-island .main-nav{z-index:102}}
+@media(prefers-reduced-motion:reduce){.nav-scrim{backdrop-filter:none;-webkit-backdrop-filter:none}}
