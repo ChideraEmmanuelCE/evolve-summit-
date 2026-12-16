@@ -644,3 +644,13 @@ html{scroll-padding-top:125px}
 .legal-page a:focus-visible{outline:2px solid #ed0bb8;outline-offset:4px}
 @media(max-width:600px){.legal-header{height:70px;padding:0 5%}.legal-shell{width:90%;padding:52px 0 70px}.legal-intro{font-size:13px}.legal-meta{font-size:7px;line-height:1.7;flex-wrap:wrap}.legal-section h2{font-size:16px}.legal-section p,.legal-callout p{font-size:12px}.legal-footer{padding:18px 5%;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.legal-page *{scroll-behavior:auto!important}}
+
+.register-legal-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.register-legal-links a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.checkin-result.previously{background:#f0edf8;border-color:#d9d0ed;color:#51417f}
+.checkin-result strong{font-size:12px;color:inherit}
+.checkin-result small{font-size:10px;line-height:1.6;opacity:.82}
+.checkin-next{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:12px;padding:14px;border:1px solid #dcd6e8;background:#fff;color:#51417f;font:9px var(--mono);letter-spacing:.1em;cursor:pointer}
+.checkin-next:hover{border-color:#4d0c68;background:#faf8ff}
+.checkin-form input{text-transform:none}
+@media(prefers-reduced-motion:reduce){.checkin-next{transition:none}}
