@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import jsQR from "jsqr";
 import Link from "next/link";
-import { ArrowLeft, ScanLine, CheckCircle2, XCircle, RefreshCw, RotateCcw, ShieldCheck, Clock3 } from "lucide-react";
+import { ArrowLeft, ScanLine, CheckCircle2, XCircle, RefreshCw, RotateCcw, ShieldCheck, Clock3, Search, Download } from "lucide-react";
 type Attendee={reference:string;full_name:string;ticket_type:string;payment_status:string;status:string;checked_in_at:string|null};
 type Activity={id:string;reference:string|null;attendee_name:string|null;action:string;created_at:string;details:Record<string,unknown>};
 export default function CheckInPage(){
@@ -16,6 +16,8 @@ export default function CheckInPage(){
  const [activity,setActivity]=useState<Activity[]>([]);
  const [activityError,setActivityError]=useState("");
  const [activityBusy,setActivityBusy]=useState(false);
+ const [activityQuery,setActivityQuery]=useState("");
+ const [lastActivityAt,setLastActivityAt]=useState<string|null>(null);
  const [scannerActive,setScannerActive]=useState(false);
  const [scanError,setScanError]=useState("");
  const videoRef=useRef<HTMLVideoElement|null>(null);
@@ -66,9 +68,21 @@ export default function CheckInPage(){
  async function loadActivity(){
   if(!token.trim())return;
   setActivityBusy(true);setActivityError("");
-  try{const r=await fetch("/api/admin/gate-activity",{headers:{Authorization:`Bearer ${token}`},cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load gate activity.");setActivity(d.activity||[]);}
+  try{const r=await fetch("/api/admin/gate-activity",{headers:{Authorization:`Bearer ${token}`},cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load gate activity.");setActivity(d.activity||[]);setLastActivityAt(new Date().toISOString());}
   catch(e){setActivityError(e instanceof Error?e.message:"Activity unavailable.");}
   finally{setActivityBusy(false);}
+ }
+ const filteredActivity=useMemo(()=>activity.filter(item=>[item.attendee_name,item.reference,item.action].join(" ").toLowerCase().includes(activityQuery.trim().toLowerCase())),[activity,activityQuery]);
+ useEffect(()=>{
+  if(!token.trim())return;
+  const timer=window.setInterval(()=>{void loadActivity();},30000);
+  return ()=>window.clearInterval(timer);
+ },[token]);
+ function exportActivity(){
+  const columns=["created_at","attendee_name","reference","action"];
+  const quote=(value:unknown)=>{const raw=String(value??"");const safe=/^[\\t\\r ]*[=+\\-@]/.test(raw)?"'"+raw:raw;return '"' + safe.replace(/"/g,'""') + '"';};
+  const csv=[columns.join(","),...filteredActivity.map(item=>columns.map(key=>quote(item[key as keyof Activity])).join(","))].join("\\r\\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const anchor=document.createElement("a");anchor.href=url;anchor.download="evolve-summit-gate-check-ins.csv";anchor.click();URL.revokeObjectURL(url);
  }
  async function checkIn(e?:React.FormEvent){
   e?.preventDefault();setBusy(true);setError("");setMessage("");setAttendee(null);setAlready(false);
@@ -90,6 +104,6 @@ export default function CheckInPage(){
  {error&&<div className="checkin-result failed"><XCircle/><div><b>Admission not confirmed</b><span>{error}</span>{attendee&&<><strong>{attendee.full_name}</strong><small>{attendee.reference} · {attendee.ticket_type.toUpperCase()}</small><small>Payment: {attendee.payment_status} · Registration: {attendee.status}</small></>}</div></div>}
  {attendee&&!error&&<div className={already?"checkin-result previously":"checkin-result success"}>{already?<ShieldCheck/>:<CheckCircle2/>}<div><b>{message}</b><strong>{attendee.full_name}</strong><span>{attendee.ticket_type.toUpperCase()} · {attendee.reference}</span><small>Payment: {attendee.payment_status.toUpperCase()} · Registration: {attendee.status.toUpperCase()}</small>{attendee.checked_in_at&&<small>Checked in: {new Date(attendee.checked_in_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}</small>}</div></div>}
  {(attendee||error)&&<button type="button" className="checkin-next" onClick={nextAttendee}><RotateCcw size={15}/> CLEAR FOR NEXT ATTENDEE</button>}
- <section className="checkin-activity"><div className="checkin-activity-head"><div><span className="admin-kicker">GATE OPERATIONS / LIVE LOG</span><h2><Clock3 size={19}/> Recent check-ins</h2></div><button type="button" onClick={()=>void loadActivity()} disabled={!token.trim()||activityBusy}><RefreshCw size={14}/> {activityBusy?"UPDATING":"REFRESH LOG"}</button></div>{activityError&&<p className="admin-error">{activityError}</p>}{activity.length===0?<p className="checkin-activity-empty">No check-in activity loaded. Enter your admin token and refresh the log.</p>:<div className="checkin-activity-list">{activity.map(item=><article key={item.id}><span className="checkin-activity-mark"><CheckCircle2 size={15}/></span><div><b>{item.attendee_name||"Attendee"}</b><small>{item.reference||"No reference"} · {String(item.action).replace(/_/g," ").toUpperCase()}</small></div><time>{new Date(item.created_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}</time></article>)}</div>}</section>
+ <section className="checkin-activity"><div className="checkin-activity-head"><div><span className="admin-kicker">GATE OPERATIONS / LIVE LOG</span><h2><Clock3 size={19}/> Recent check-ins</h2><small className="checkin-activity-meta">{activity.length} most recent records{lastActivityAt?" · Updated "+new Date(lastActivityAt).toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"}):" · Not yet loaded"}</small></div><div className="checkin-activity-actions"><button type="button" onClick={exportActivity} disabled={!filteredActivity.length}><Download size={14}/> EXPORT</button><button type="button" onClick={()=>void loadActivity()} disabled={!token.trim()||activityBusy}><RefreshCw size={14}/> {activityBusy?"UPDATING":"REFRESH"}</button></div></div><label className="checkin-activity-search"><Search size={15}/><input value={activityQuery} onChange={e=>setActivityQuery(e.target.value)} placeholder="Find an attendee or reference"/></label>{activityError&&<p className="admin-error">{activityError}</p>}{activity.length===0?<p className="checkin-activity-empty">No check-in activity loaded. Enter your gate token and refresh the log.</p>:filteredActivity.length===0?<p className="checkin-activity-empty">No check-ins match this search.</p>:<div className="checkin-activity-list">{filteredActivity.map(item=><article key={item.id}><span className="checkin-activity-mark"><CheckCircle2 size={15}/></span><div><b>{item.attendee_name||"Attendee"}</b><small>{item.reference||"No reference"} · {String(item.action).replace(/_/g," ").toUpperCase()}</small></div><time>{new Date(item.created_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}</time></article>)}</div>}</section>
  <div className="checkin-note">Camera scanning and manual reference entry are both available. A ticket reference alone does not grant admission; the system checks payment and confirmation status before recording entry.</div></section></main>;
 }
