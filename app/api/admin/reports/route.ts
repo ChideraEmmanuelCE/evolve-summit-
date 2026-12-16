@@ -19,9 +19,9 @@ export async function GET(request: NextRequest) {
     const ticketTypes=["explorer","creator","executive"];
     const now=new Date();
     const daily=Array.from({length:14},(_,i)=>{
-      const day=new Date(now);day.setHours(0,0,0,0);day.setDate(day.getDate()-(13-i));
+      const day=new Date(now);day.setUTCHours(0,0,0,0);day.setUTCDate(day.getUTCDate()-(13-i));
       const key=day.toISOString().slice(0,10);
-      return {date:key,label:day.toLocaleDateString("en-NG",{day:"2-digit",month:"short"}),count:registrations.filter(x=>x.created_at.slice(0,10)===key).length};
+      return {date:key,label:day.toLocaleDateString("en-NG",{day:"2-digit",month:"short",timeZone:"UTC"}),count:registrations.filter(x=>x.created_at.slice(0,10)===key).length};
     });
     return NextResponse.json({
       generatedAt:now.toISOString(),
