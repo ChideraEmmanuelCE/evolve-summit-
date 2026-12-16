@@ -24,7 +24,22 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
 
-  async function exportCsv() {\n    try { const response = await fetch("/api/admin/export", { headers: { Authorization: `Bearer ${token}` } }); if (!response.ok) { const result = await response.json(); throw new Error(result.error || "Export failed."); } const blob = await response.blob(); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "evolve-summit-attendees.csv"; anchor.click(); URL.revokeObjectURL(url); } catch (e) { setError(e instanceof Error ? e.message : "Export failed."); }\n  }\n\n  async function load() {
+  async function exportCsv() {
+    setError("");
+    try {
+      const response = await fetch("/api/admin/export", { headers: { Authorization: `Bearer ${token}` } });
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || "Export failed."); }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "evolve-summit-attendees.csv";
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch (e) { setError(e instanceof Error ? e.message : "Export failed."); }
+  }
+
+  async function load() {
     setLoading(true); setError("");
     try {
       const response = await fetch("/api/admin/registrations", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
