@@ -274,3 +274,150 @@ footer{background:#050626;padding:62px 7% 24px}
  .footer-main{align-items:flex-start;flex-direction:column}
 }
 @media(hover:none){.benefit-card:hover,.ticket-card:hover,.programme-row:hover,.partner-links>a:hover{transform:none}}
+
+
+/* EVOLVE 2027 — final responsive system and interaction polish */
+:root{--navy:#070b36;--blue:#082d82;--blue2:#1249b8;--magenta:#ed0bb8;--purple:#4d0c68;--signal:#38ef24;--paper:#fbf9ff;--lavender:#f1ebfa;--ink:#10112f;--muted:#77738b;--line:#e6deef;--display:'Manrope',sans-serif;--mono:'DM Mono',monospace}
+html{scroll-padding-top:100px;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a,button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--magenta);outline-offset:4px}
+.site-header{z-index:50}
+.main-nav>a:not(.header-cta){font-weight:650}
+.header-cta{box-shadow:0 8px 22px rgba(237,11,184,.16)}
+.hero{isolation:isolate}
+.hero-main{max-width:1380px}
+.hero-side{border-radius:2px}
+.hero-side:before{pointer-events:none}
+.hero h1{max-width:900px}
+.hero-foot{flex-wrap:wrap}
+.section-shell{width:100%}
+.intro h2,.section-heading h2,.voices-copy h2,.faq h2{text-wrap:balance}
+.statement h2{max-width:980px;text-wrap:balance}
+.benefit-card,.ticket-card,.audience-card{border-radius:2px}
+.audience{background:#fff}
+.audience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.audience-card{min-height:245px;padding:24px;background:linear-gradient(145deg,#faf8fd,#f1edfa);border:1px solid #e8e0f0;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.audience-card:hover{transform:translateY(-5px);border-color:#d5b3db;box-shadow:0 18px 38px rgba(26,12,58,.07)}
+.audience-card-top{display:flex;justify-content:space-between;align-items:center;color:var(--magenta);font:8px var(--mono);letter-spacing:.12em}
+.audience-card h3{font:800 clamp(20px,2vw,27px)/1.05 var(--display);letter-spacing:-.055em;color:var(--navy);margin:auto 0 12px}
+.audience-card p{font-size:11px;line-height:1.8;color:#625d77;margin:0}
+.nav-scrim{display:none}
+.ticket-card{position:relative}
+.ticket-card-head b{letter-spacing:.1em}
+.ticket-card ul{padding-left:0;list-style:none}
+.ticket-card li{display:flex;align-items:flex-start;gap:9px}
+.ticket-card li svg{flex:none;margin-top:1px}
+.ticket-link{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:22px}
+.partner-links>a{transition:padding .25s ease,background .25s ease}
+.partner-links>a:hover{padding-left:12px;background:rgba(255,255,255,.055)}
+.footer-bottom{gap:14px;flex-wrap:wrap}
+.register-page{min-height:100svh}
+.register-panel{border-radius:3px}
+.register-option{border-radius:2px}
+.register-next,.register-previous{cursor:pointer}
+.register-next:disabled{cursor:not-allowed;opacity:.55}
+.motion-enabled [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1)}
+.motion-enabled [data-reveal].is-visible{opacity:1;transform:translateY(0)}
+.motion-enabled .audience-card:nth-child(2){transition-delay:.07s}
+.motion-enabled .audience-card:nth-child(3){transition-delay:.14s}
+.motion-enabled .audience-card:nth-child(4){transition-delay:.21s}
+@media(max-width:1100px){
+ .main-nav{gap:18px}
+ .hero-main{grid-template-columns:1.1fr .9fr;gap:5%}
+ .hero h1{font-size:clamp(68px,9.4vw,118px)}
+ .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .section-shell{padding-left:7%;padding-right:7%}
+}
+@media(max-width:700px){
+ html{scroll-padding-top:78px}
+ .utility-bar{height:32px;padding:0 5%;font-size:7px;letter-spacing:.07em}
+ .site-header{height:70px;padding:0 5%}
+ .menu-button{display:grid;place-items:center;width:42px;height:42px;position:relative;z-index:62;border:1px solid #e7e0ef;background:#fff}
+ .main-nav{display:flex;position:fixed;z-index:61;top:70px;left:0;right:0;bottom:auto;padding:16px 6% 24px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border:0;border-bottom:1px solid var(--line);box-shadow:0 20px 35px rgba(7,11,54,.12);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .22s ease,transform .22s ease,visibility .22s}
+ .main-nav.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+ .main-nav>a:not(.header-cta){padding:17px 0;border-bottom:1px solid #eee8f3;font-size:13px}
+ .main-nav .header-cta{margin-top:16px;justify-content:space-between;padding:16px}
+ .nav-scrim{display:block;position:fixed;inset:70px 0 0;z-index:60;border:0;background:rgba(5,6,38,.42);opacity:0;pointer-events:none;transition:opacity .2s}
+ .main-nav.is-open~.nav-scrim{opacity:1;pointer-events:auto}
+ .hero{padding:22px 5% 0}
+ .hero-meta{font-size:7px;letter-spacing:.07em;gap:12px}
+ .hero-meta span:last-child{text-align:right}
+ .hero-main{display:flex;flex-direction:column;align-items:stretch;margin:54px auto 42px;gap:34px}
+ .hero h1{font-size:clamp(60px,15vw,94px);line-height:.83;letter-spacing:-.105em;margin:27px 0}
+ .hero-bottom{align-items:flex-start;flex-direction:column;gap:22px}
+ .hero-bottom>p{font-size:12px;max-width:340px}
+ .hero-side{min-height:340px;padding:22px}
+ .year-mark{font-size:clamp(145px,38vw,205px);margin:28px 0 20px}
+ .hero-side:before{font-size:290px;right:-18px;bottom:-100px}
+ .hero-foot{gap:10px 13px;font-size:7px;line-height:1.7}
+ .hero-foot-line{width:18px}
+ .section-shell{padding:76px 6%}
+ .intro{display:block;min-height:0}
+ .intro-content{margin-top:38px}
+ .intro h2,.section-heading h2,.voices-copy h2,.faq h2{font-size:clamp(42px,11vw,62px);line-height:.99}
+ .intro-lower{margin:0;display:flex;flex-direction:column;gap:25px}
+ .intro-note{min-width:0}
+ .statement{padding:74px 6%;min-height:0}
+ .statement h2{font-size:clamp(43px,10.5vw,66px);margin:34px 0}
+ .statement-bottom{gap:12px 18px;flex-wrap:wrap;font-size:7px}
+ .statement-number{font-size:210px;right:4%;opacity:.6}
+ .section-heading{display:block;margin-bottom:35px}
+ .section-heading>p{margin-top:22px;max-width:440px}
+ .benefit-grid{grid-template-columns:1fr;gap:12px}
+ .benefit-card{min-height:280px}
+ .audience-grid{grid-template-columns:1fr;gap:10px}
+ .audience-card{min-height:205px;padding:22px}
+ .programme{padding:76px 6%}
+ .programme-layout{display:block;margin-top:42px}
+ .programme-intro h2{font-size:clamp(60px,15vw,88px)}
+ .programme-list{margin-top:38px}
+ .programme-row{grid-template-columns:76px 1fr 22px;gap:12px;padding:22px 0}
+ .programme-row h3{font-size:19px}
+ .voices{display:flex;flex-direction:column;gap:38px}
+ .voices-art{width:100%;min-height:330px;padding:20px}
+ .voices-letters{font-size:clamp(120px,32vw,180px)}
+ .voices-copy{width:100%}
+ .voice-types{gap:14px}
+ .tickets{padding-top:76px;padding-bottom:76px}
+ .ticket-grid{grid-template-columns:1fr;gap:12px}
+ .ticket-card{min-height:0;padding:25px}
+ .ticket-card h3{margin-top:28px}
+ .ticket-featured{order:0}
+ .partners{padding:76px 6%}
+ .partners-layout{display:block}
+ .partners h2{font-size:clamp(54px,13vw,78px)}
+ .partner-links{margin-top:35px}
+ .faq{padding-top:76px;padding-bottom:80px}
+ .faq-layout{display:block}
+ .faq h2{margin:28px 0}
+ .faq-item{padding:18px 0}
+ .faq-item button{font-size:14px}
+ footer{padding:44px 6% 22px}
+ .footer-main{display:flex;flex-direction:column;gap:32px;padding-bottom:35px}
+ .footer-statement{font-size:clamp(30px,8vw,43px)}
+ .footer-bottom{display:grid;gap:10px;font-size:8px}
+ .register-shell{margin:35px auto;padding:0 18px}
+ .register-heading{margin:35px 0 28px}
+ .register-panel{padding:23px 18px}
+ .register-option{padding:14px 11px;gap:9px}
+ .register-option strong{font-size:12px}
+ .steps{gap:15px;justify-content:space-between}
+}
+@media(min-width:701px) and (max-width:950px){
+ .main-nav{gap:12px}
+ .main-nav>a:not(.header-cta){font-size:10px}
+ .header-cta{padding:12px;gap:10px}
+ .hero-main{grid-template-columns:1fr .85fr}
+ .hero-side{min-height:390px}
+ .intro{grid-template-columns:.35fr 1.65fr;gap:5%}
+ .voices{gap:6%}
+}
+@media(hover:none){
+ .benefit-card:hover,.ticket-card:hover,.programme-row:hover,.partner-links>a:hover,.audience-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .motion-enabled [data-reveal]{opacity:1;transform:none}
+}
