@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { hasDatabaseConfig, supabaseRequest } from "@/lib/server/supabase-rest";
 export const runtime = "nodejs";
 function authorized(request: NextRequest) {
-  const token = process.env.EBS_ADMIN_TOKEN;
-  return Boolean(token && request.headers.get("authorization") === `Bearer ${token}`);
+  const header = request.headers.get("authorization") || "";
+  const adminToken = process.env.EBS_ADMIN_TOKEN;
+  const staffToken = process.env.EBS_STAFF_TOKEN;
+  return Boolean((adminToken && header === `Bearer ${adminToken}`) || (staffToken && header === `Bearer ${staffToken}`));
 }
 type Attendee = { id: string; reference: string; full_name: string; ticket_type: string; payment_status: string; status: string; checked_in_at: string | null };
 export async function POST(request: NextRequest) {
