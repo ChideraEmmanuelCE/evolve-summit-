@@ -14,7 +14,7 @@ function clean(value: unknown, max = 160) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!hasDatabaseConfig()) {
+  if (process.env.EBS_REGISTRATION_OPEN !== "true") {\n    return NextResponse.json({ error: "Registration is not open yet. Please check back after the organisers announce the official launch." }, { status: 503 });\n  }\n  if (!hasDatabaseConfig()) {
     return NextResponse.json({ error: "Registration is not open yet. Please check back after official launch." }, { status: 503 });
   }
 
