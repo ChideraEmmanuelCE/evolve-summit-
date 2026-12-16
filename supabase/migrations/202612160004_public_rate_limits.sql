@@ -27,17 +27,17 @@ begin
     raise exception 'Invalid rate limit arguments';
   end if;
 
-  insert into public.public_rate_limits(key_hash, window_started_at, request_count, updated_at)
+  insert into public.public_rate_limits as existing(key_hash, window_started_at, request_count, updated_at)
   values (p_key_hash, now(), 1, now())
   on conflict (key_hash) do update
     set window_started_at = case
-          when public.public_rate_limits.window_started_at <= now() - make_interval(secs => p_window_seconds)
+          when existing.window_started_at <= now() - make_interval(secs => p_window_seconds)
           then now() else public.public_rate_limits.window_started_at end,
         request_count = case
           when public.public_rate_limits.window_started_at <= now() - make_interval(secs => p_window_seconds)
-          then 1 else public.public_rate_limits.request_count + 1 end,
+          then 1 else existing.request_count + 1 end,
         updated_at = now()
-  returning public.public_rate_limits.window_started_at, public.public_rate_limits.request_count
+  returning window_started_at, request_count
   into v_started, v_count;
 
   delete from public.public_rate_limits
