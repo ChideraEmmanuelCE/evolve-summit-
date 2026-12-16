@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hasDatabaseConfig, supabaseRequest } from "@/lib/server/supabase-rest";
+import { enforcePublicRateLimit } from "@/lib/server/rate-limit";
 export const runtime="nodejs";
 const clean=(value:unknown,max=200)=>typeof value==="string"?value.trim().replace(/[<>]/g,"").slice(0,max):"";
 const allowed=["sponsor","partner","volunteer"];
 export async function POST(request:NextRequest){
  if(!hasDatabaseConfig())return NextResponse.json({error:"Enquiry submissions are not available yet. Please check back soon."},{status:503});
+ const rateLimitResponse=await enforcePublicRateLimit(request,"application",5,900);
+ if(rateLimitResponse)return rateLimitResponse;
  try{
   const body=await request.json();
   if(clean(body.company_website,250))return NextResponse.json({ok:true},{status:201});
