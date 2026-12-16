@@ -15,7 +15,11 @@ export default function CheckInPage(){
  const [already,setAlready]=useState(false);
  const [activity,setActivity]=useState<Activity[]>([]);
  const [activityError,setActivityError]=useState("");
- const [activityBusy,setActivityBusy]=useState(false);\n const [scannerActive,setScannerActive]=useState(false);\n const [scanError,setScanError]=useState("");\n const videoRef=useRef<HTMLVideoElement|null>(null);\n const canvasRef=useRef<HTMLCanvasElement|null>(null);
+ const [activityBusy,setActivityBusy]=useState(false);
+ const [scannerActive,setScannerActive]=useState(false);
+ const [scanError,setScanError]=useState("");
+ const videoRef=useRef<HTMLVideoElement|null>(null);
+ const canvasRef=useRef<HTMLCanvasElement|null>(null);
  useEffect(()=>{
   if(!scannerActive)return;
   let stream:MediaStream|null=null;
