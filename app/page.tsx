@@ -66,11 +66,10 @@ export default function Home() {
   }, [menuOpen]);
 
   return <main id="top">
-    <div className="utility-bar"><span><i/> INAUGURAL EDITION <b>·</b> MARCH 2027 <b>·</b> NIGERIA</span><span className="utility-right">ORGANISED BY BLUE HORIZON ORGANIZATION</span></div>
     <header className={menuOpen ? "site-header dynamic-island is-expanded" : "site-header dynamic-island"}>
       <a className="brand" href="#top" aria-label="EVOLVE Business Summit home" onClick={()=>setMenuOpen(false)}><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={21} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a>
       <span className="island-status" aria-hidden="true"><i/> 2027 EDITION</span>
-      <button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation"><span>{menuOpen ? "CLOSE" : "MENU"}</span>{menuOpen ? <X size={17}/> : <Menu size={17}/>}</button>
+      <button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X size={21} strokeWidth={2}/> : <Menu size={21} strokeWidth={2}/>}</button>
       <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}<ArrowUpRight size={13}/></a>)}<a className="header-cta" href="#tickets" onClick={()=>setMenuOpen(false)}>Explore tickets <ArrowUpRight size={15}/></a></nav>
     </header>
     {menuOpen&&<button className="nav-scrim" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/ >}
