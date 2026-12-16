@@ -465,3 +465,38 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--magenta);outline-of
 @media(max-width:950px){.event-world{grid-template-columns:1fr;gap:45px;padding:85px 7%}.event-world-copy{max-width:650px}.event-world-copy .eyebrow{margin-top:38px}.event-world-visual{max-width:720px;width:100%;margin:auto}}
 @media(max-width:700px){.evolve-ticker{padding:11px 0}.evolve-ticker-track{font-size:10px;gap:22px;animation-duration:25s}.event-world{padding:76px 6%;gap:34px}.event-world-copy h2{font-size:clamp(43px,11vw,62px)}.event-world-copy .eyebrow{margin-top:35px}.event-world-visual{min-height:410px}.world-photo{top:40px;width:88%;height:285px}.world-poster{width:56%;height:260px;right:0;padding:15px 13px;transform:rotateY(-5deg) rotateZ(2deg)}.poster-hash{font-size:165px;right:5px}.poster-wordmark{font-size:clamp(24px,7vw,36px);margin-top:55px}.poster-edition{left:13px;bottom:13px;font-size:6px}.world-lanyard{left:56%;bottom:-5px;transform:scale(.82) rotate(8deg);transform-origin:bottom center}.world-stamp{left:0;bottom:0;width:70px;height:70px;font-size:7px}.world-stamp b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.evolve-ticker-track{animation:none}}
+
+
+/* Floating Dynamic Island navigation */
+html{scroll-padding-top:125px}
+.site-header.dynamic-island{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 14px);left:50%;transform:translateX(-50%);z-index:100;width:min(760px,calc(100% - 34px));height:66px;padding:8px 10px 8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(7,11,54,.96);color:#fff;box-shadow:0 14px 45px rgba(7,11,54,.24),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:space-between;gap:12px;transition:width .35s cubic-bezier(.2,.8,.2,1),border-radius .35s,box-shadow .35s}
+.dynamic-island .brand{gap:9px;min-width:0}
+.dynamic-island .brand-symbol{width:40px;height:40px;border:0;background:var(--signal);color:var(--navy);border-radius:50%;flex:none}
+.dynamic-island .brand-name{color:#fff;font-size:12px;letter-spacing:.13em}
+.dynamic-island .brand-name small{color:#a9abc8;font-size:7px}
+.dynamic-island .island-status{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:14px;color:#b9b8d1;font:8px var(--mono);letter-spacing:.12em;white-space:nowrap}
+.dynamic-island .island-status i{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px rgba(56,239,36,.8)}
+.dynamic-island .menu-button{display:flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 16px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:#151a4d;color:#fff;font:9px var(--mono);letter-spacing:.1em;cursor:pointer;flex:none}
+.dynamic-island .menu-button svg{color:var(--signal)}
+.dynamic-island .main-nav{position:absolute;top:calc(100% + 10px);left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px;background:rgba(7,11,54,.98);border:1px solid rgba(255,255,255,.12);border-radius:27px;box-shadow:0 24px 65px rgba(7,11,54,.3);opacity:0;visibility:hidden;transform:translateY(-9px) scale(.98);transform-origin:top center;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .22s}
+.dynamic-island .main-nav.is-open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.dynamic-island .main-nav>a:not(.header-cta){display:flex;align-items:center;justify-content:space-between;padding:17px 15px;border-bottom:1px solid rgba(255,255,255,.09);color:#eeedfa;font-size:13px}
+.dynamic-island .main-nav>a:not(.header-cta) svg{color:#9d9cbd}
+.dynamic-island .main-nav>a:not(.header-cta):hover{color:var(--signal)}
+.dynamic-island .main-nav .header-cta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:17px 16px;border-radius:16px;background:var(--signal);color:var(--navy);font-size:11px;font-weight:800}
+.dynamic-island .nav-scrim{display:block;position:fixed;inset:-80px -30px -100vh;border:0;background:transparent;z-index:-1;opacity:1;pointer-events:auto}
+.utility-bar{padding-top:0}
+.hero{padding-top:122px}
+@media(max-width:700px){
+ html{scroll-padding-top:105px}
+ .site-header.dynamic-island{top:calc(env(safe-area-inset-top, 0px) + 9px);width:calc(100% - 24px);height:60px;padding:6px 7px 6px 9px;gap:7px}
+ .dynamic-island .brand-symbol{width:36px;height:36px}
+ .dynamic-island .brand-name{font-size:11px}
+ .dynamic-island .brand-name small{font-size:6px}
+ .dynamic-island .island-status{font-size:7px;margin-right:3px;gap:6px}
+ .dynamic-island .menu-button{height:44px;padding:0 12px;gap:7px;font-size:8px}
+ .dynamic-island .main-nav{top:calc(100% + 8px);border-radius:23px}
+ .hero{padding-top:112px}
+}
+@media(max-width:380px){.dynamic-island .island-status{display:none}.dynamic-island .brand{gap:6px}}
+@media(prefers-reduced-motion:reduce){.dynamic-island,.dynamic-island .main-nav{transition:none}}
