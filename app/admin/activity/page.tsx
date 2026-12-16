@@ -3,7 +3,8 @@ import {useMemo,useState} from "react";
 import Link from "next/link";
 import {ArrowLeft,RefreshCw,Search,Download,ClipboardList} from "lucide-react";
 type Log={id:string;reference:string|null;attendee_name:string|null;action:string;details:Record<string,unknown>;created_at:string};
-const label=(action:string)=>({checked_in:"Attendee checked in",registration_cancelled:"Registration cancelled",attendee_updated:"Attendee record edited",application_status_updated:"Application status changed"}[action]||action.replace(/_/g," "));
+const actionLabels:Record<string,string>={checked_in:"Attendee checked in",registration_cancelled:"Registration cancelled",attendee_updated:"Attendee record edited",application_status_updated:"Application status changed"};
+const label=(action:string)=>actionLabels[action]||action.replace(/_/g," ");
 export default function ActivityPage(){
  const[token,setToken]=useState("");const[rows,setRows]=useState<Log[]>([]);const[loaded,setLoaded]=useState(false);const[busy,setBusy]=useState(false);const[error,setError]=useState("");const[q,setQ]=useState("");const[action,setAction]=useState("all");
  async function load(){setBusy(true);setError("");try{const r=await fetch("/api/admin/activity",{headers:{Authorization:`Bearer ${token}`},cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load the audit log.");setRows(d.activity||[]);setLoaded(true);}catch(e){setError(e instanceof Error?e.message:"Audit log unavailable.");}finally{setBusy(false);}}
