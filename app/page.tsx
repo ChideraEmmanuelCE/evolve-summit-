@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X, Plus, Minus, MoveUpRight, Users, Lightbulb, Network, Mic2, CalendarDays, MapPin, Ticket, Check } from "lucide-react";
 
 const nav = [{ label: "The summit", href: "#summit" }, { label: "What to expect", href: "#experience" }, { label: "Programme", href: "#programme" }, { label: "Tickets", href: "#tickets" }];
@@ -16,6 +16,25 @@ const faqs = [
   ["Who is speaking?", "Confirmed keynote speakers, panelists and masterclass leaders will be announced on this website."]
 ];
 export default function Home() {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("motion-enabled");
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -45px 0px" });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   return <main id="top">
@@ -49,45 +68,45 @@ export default function Home() {
       <div className="hero-foot"><span>IDEAS INTO ACTION</span><span className="hero-foot-line"/><span>PEOPLE INTO POSSIBILITIES</span><span className="hero-foot-line"/><span>BUILT FOR WHAT'S NEXT</span></div>
     </section>
 
-    <section className="intro section-shell" id="summit">
+    <section data-reveal className="intro section-shell" id="summit">
       <div className="section-label"><span>01</span><b>WHY WE GATHER</b></div>
       <div className="intro-content"><p className="eyebrow blue">A DIFFERENT KIND OF BUSINESS SUMMIT</p><h2>Survival got us here.<br/><span>Growth takes intention.</span></h2><div className="intro-lower"><p>Across Africa, brilliant people are building with limited resources, uncertain systems and relentless pressure. EVOLVE creates space to pause, learn from one another and leave with a clearer way forward.</p><div className="intro-note"><span>THE NEXT CHAPTER</span><b>Starts with<br/>a decision.</b><ArrowUpRight/></div></div></div>
     </section>
 
-    <section className="statement">
+    <section data-reveal className="statement">
       <div className="statement-inner"><span className="statement-kicker">THE EVOLVE POINT OF VIEW / 2027</span><h2>Less noise.<br/>More <em>clarity.</em><br/>Less motion.<br/>More <em>meaningful progress.</em></h2><div className="statement-bottom"><span>BUILD WITH PURPOSE.</span><span>MOVE WITH PEOPLE.</span><span>MAKE IT LAST.</span></div></div>
       <div className="statement-number">E<span>.</span></div>
     </section>
 
-    <section className="experience section-shell" id="experience">
+    <section data-reveal className="experience section-shell" id="experience">
       <div className="section-heading"><div><div className="section-label"><span>02</span><b>WHAT YOU TAKE HOME</b></div><h2>Make the room<br/><span>work for you.</span></h2></div><p>Not just inspiration. A sharper perspective, practical knowledge and relationships that can move your next step forward.</p></div>
       <div className="benefit-grid">
-        <article className="benefit-card"><div className="benefit-top"><span>01 / PERSPECTIVE</span><Lightbulb/></div><div className="benefit-index">01</div><h3>Think<br/>differently.</h3><p>Challenge familiar assumptions and see new possibilities in the work ahead.</p><ArrowUpRight className="benefit-arrow"/></article>
-        <article className="benefit-card benefit-blue"><div className="benefit-top"><span>02 / PRACTICE</span><MoveUpRight/></div><div className="benefit-index">02</div><h3>Build<br/>smarter.</h3><p>Explore business systems, sales, marketing and useful applications of AI.</p><ArrowUpRight className="benefit-arrow"/></article>
+        <article data-reveal className="benefit-card"><div className="benefit-top"><span>01 / PERSPECTIVE</span><Lightbulb/></div><div className="benefit-index">01</div><h3>Think<br/>differently.</h3><p>Challenge familiar assumptions and see new possibilities in the work ahead.</p><ArrowUpRight className="benefit-arrow"/></article>
+        <article data-reveal className="benefit-card benefit-blue"><div className="benefit-top"><span>02 / PRACTICE</span><MoveUpRight/></div><div className="benefit-index">02</div><h3>Build<br/>smarter.</h3><p>Explore business systems, sales, marketing and useful applications of AI.</p><ArrowUpRight className="benefit-arrow"/></article>
         <article className="benefit-card"><div className="benefit-top"><span>03 / PEOPLE</span><Network/></div><div className="benefit-index">03</div><h3>Find your<br/>people.</h3><p>Connect with founders, professionals and ambitious people who understand the work.</p><ArrowUpRight className="benefit-arrow"/></article>
       </div>
     </section>
 
-    <section className="programme" id="programme">
+    <section data-reveal className="programme" id="programme">
       <div className="programme-shell"><div className="section-label light"><span>03</span><b>THE SUMMIT EXPERIENCE</b></div><div className="programme-layout"><div className="programme-intro"><p className="eyebrow">ONE DAY. FRESH PERSPECTIVES.</p><h2>From ideas<br/>to <em>action.</em></h2><p>A full-day experience designed to move from big-picture thinking to practical next steps. The final running order will be published when speakers and venue are confirmed.</p><a href="#tickets" className="outline-link">Explore ticket options <ArrowUpRight size={16}/></a></div><div className="programme-list">{[["09:00","Arrive & connect","Meet the room, find your people and set an intention for the day."],["SESSION 01","Learn & challenge","Keynotes and panel conversations on the realities of building."],["SESSION 02","Build & apply","Practical masterclasses on systems, sales, marketing and AI."],["CLOSE","Connect & move forward","Turn useful insights into relationships and next steps."]].map(([time,title,desc],i)=><div className="programme-row" key={time}><span>{time}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="programme-count">0{i+1}</span></div>)}</div></div></div>
     </section>
 
-    <section className="voices section-shell">
+    <section data-reveal className="voices section-shell">
       <div className="voices-art"><div className="voices-art-top"><span>THE PEOPLE</span><span>THE IDEAS</span></div><div className="voices-letters">VO<br/>ICES<span>.</span></div><div className="voices-art-bottom"><span>EVOLVE BUSINESS SUMMIT</span><span>2027 / NIGERIA</span></div></div>
       <div className="voices-copy"><div className="section-label"><span>04</span><b>THE VOICES</b></div><p className="eyebrow blue">GOOD IDEAS NEED GOOD CONVERSATIONS</p><h2>Learn from<br/><span>the doers.</span></h2><p>Expect honest insight from people building businesses, leading teams and shaping what comes next. Confirmed speakers and facilitators will be announced here.</p><div className="voice-types"><span><Mic2/> KEYNOTE SPEAKERS</span><span><Users/> PANEL CONVERSATIONS</span><span><Lightbulb/> MASTERCLASS LEADERS</span></div><small>LINEUP TO BE ANNOUNCED</small></div>
     </section>
 
-    <section className="tickets section-shell" id="tickets">
+    <section data-reveal className="tickets section-shell" id="tickets">
       <div className="section-heading"><div><div className="section-label"><span>05</span><b>YOUR PLACE IN THE ROOM</b></div><h2>Choose your<br/><span>way to EVOLVE.</span></h2></div><p>Three proposed ways to experience the inaugural summit. Pricing and inclusions remain subject to organiser approval.</p></div>
-      <div className="ticket-grid">{tickets.map((t,i)=><article className={t.featured?"ticket-card ticket-featured":"ticket-card"} key={t.name}><div className="ticket-card-head"><span>0{i+1} / ACCESS</span>{t.featured&&<b>FEATURED</b>}</div><h3>{t.name}</h3><p>{t.note}</p><div className="ticket-amount">{t.price}{t.regular&&<del>{t.regular}</del>}</div><small className="ticket-unit">PROPOSED PRICE · PER PERSON</small><div className="ticket-separator"/><ul>{t.perks.map(p=><li key={p}><Check size={14}/>{p}</li>)}</ul><a href="/register" className="ticket-link">View registration preview <ArrowUpRight size={16}/></a></article>)}</div>
+      <div className="ticket-grid">{tickets.map((t,i)=><article data-reveal className={t.featured?"ticket-card ticket-featured":"ticket-card"} key={t.name}><div className="ticket-card-head"><span>0{i+1} / ACCESS</span>{t.featured&&<b>FEATURED</b>}</div><h3>{t.name}</h3><p>{t.note}</p><div className="ticket-amount">{t.price}{t.regular&&<del>{t.regular}</del>}</div><small className="ticket-unit">PROPOSED PRICE · PER PERSON</small><div className="ticket-separator"/><ul>{t.perks.map(p=><li key={p}><Check size={14}/>{p}</li>)}</ul><a href="/register" className="ticket-link">View registration preview <ArrowUpRight size={16}/></a></article>)}</div>
       <p className="ticket-disclaimer">Registration and payment are not open yet. Prices, benefits, availability and terms remain subject to organiser confirmation. No payment is collected on this preview.</p>
     </section>
 
-    <section className="partners">
+    <section data-reveal className="partners">
       <div className="section-label light"><span>06</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>Progress is<br/>a <em>team sport.</em></h2><p>Help create a room where Africa's next generation of business builders can learn, connect and move forward.</p></div><div className="partner-links"><a href="#contact"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a href="#contact"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a href="#contact"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
     </section>
 
-    <section className="faq section-shell">
+    <section data-reveal className="faq section-shell">
       <div className="section-label"><span>07</span><b>GOOD TO KNOW</b></div><div className="faq-layout"><h2>Questions.<br/><span>Clear answers.</span></h2><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i}><span>{q}</span>{faqOpen===i?<Minus/>:<Plus/>}</button>{faqOpen===i&&<p>{a}</p>}</div>)}</div></div>
     </section>
 
