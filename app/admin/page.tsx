@@ -24,6 +24,7 @@ export default function AdminPage() {
   const [paymentFilter, setPaymentFilter] = useState("all");
   const [ticketFilter, setTicketFilter] = useState("all");
   const [checkInFilter, setCheckInFilter] = useState("all");
+  const [registrationFilter, setRegistrationFilter] = useState("all");
   const [editing, setEditing] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
   const [editEmail, setEditEmail] = useState("");
@@ -76,11 +77,12 @@ export default function AdminPage() {
     const matchesQuery = [r.full_name, r.email, r.reference, r.phone].join(" ").toLowerCase().includes(query.trim().toLowerCase());
     const matchesPayment = paymentFilter === "all" || r.payment_status === paymentFilter;
     const matchesTicket = ticketFilter === "all" || r.ticket_type === ticketFilter;
+    const matchesRegistration = registrationFilter === "all" || r.status === registrationFilter;
     const matchesCheckIn = checkInFilter === "all" || (checkInFilter === "checked" ? Boolean(r.checked_in_at) : !r.checked_in_at);
-    return matchesQuery && matchesPayment && matchesTicket && matchesCheckIn;
-  }), [data, query, paymentFilter, ticketFilter, checkInFilter]);
+    return matchesQuery && matchesPayment && matchesTicket && matchesCheckIn && matchesRegistration;
+  }), [data, query, paymentFilter, ticketFilter, checkInFilter, registrationFilter]);
 
-  function resetFilters() { setQuery(""); setPaymentFilter("all"); setTicketFilter("all"); setCheckInFilter("all"); }
+  function resetFilters() { setQuery(""); setPaymentFilter("all"); setTicketFilter("all"); setCheckInFilter("all"); setRegistrationFilter("all"); }
 
   return <main className="admin-page">
     <header className="admin-top"><Link href="/" className="admin-back"><ArrowLeft size={15}/> EVOLVE SUMMIT</Link><span>OPERATIONS / 2027</span></header>
@@ -105,6 +107,7 @@ export default function AdminPage() {
           <label className="admin-search"><Search size={15}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search name, email, phone or reference"/></label>
           <label className="admin-filter"><span>PAYMENT</span><select value={paymentFilter} onChange={e => setPaymentFilter(e.target.value)}><option value="all">All payment states</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select></label>
           <label className="admin-filter"><span>TICKET</span><select value={ticketFilter} onChange={e => setTicketFilter(e.target.value)}><option value="all">All ticket types</option><option value="explorer">Explorer</option><option value="creator">Creator</option><option value="executive">Executive</option></select></label>
+          <label className="admin-filter"><span>REGISTRATION</span><select value={registrationFilter} onChange={e => setRegistrationFilter(e.target.value)}><option value="all">All registration states</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="cancelled">Cancelled</option><option value="refunded">Refunded</option></select></label>
           <label className="admin-filter"><span>GATE STATUS</span><select value={checkInFilter} onChange={e => setCheckInFilter(e.target.value)}><option value="all">All attendees</option><option value="checked">Checked in</option><option value="not-checked">Not checked in</option></select></label>
           <button className="admin-filter-reset" onClick={resetFilters}><SlidersHorizontal size={14}/> RESET</button>
         </div>
