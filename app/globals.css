@@ -34,3 +34,8 @@ footer{background:#06152d;color:#fff;padding:55px 7% 22px}.footer-main{display:f
 
 /* Preserve scroll-reveal transitions on interactive cards and rows. */
 .motion-enabled .benefit-card[data-reveal],.motion-enabled .ticket-card[data-reveal],.motion-enabled .programme-row[data-reveal],.motion-enabled .partner-links>a[data-reveal]{transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),border-color .28s ease,background-color .28s ease}
+
+/* Keyboard clarity and consistent motion on every repeated item. */
+:where(a,button):focus-visible{outline:3px solid #7da8ff;outline-offset:4px;border-radius:2px}
+.motion-enabled .programme-row[data-reveal],.motion-enabled .partner-links>a[data-reveal]{transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),border-color .28s ease,background-color .28s ease}
+@media(hover:none){.benefit-card:hover,.ticket-card:hover,.programme-row:hover,.partner-links>a:hover{transform:none}}
