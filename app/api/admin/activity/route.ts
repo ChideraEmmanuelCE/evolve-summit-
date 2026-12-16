@@ -2,10 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { hasDatabaseConfig, supabaseRequest } from "@/lib/server/supabase-rest";
 export const runtime = "nodejs";
 function authorized(request: NextRequest) {
-  const header = request.headers.get("authorization") || "";
-  const adminToken = process.env.EBS_ADMIN_TOKEN;
-  const staffToken = process.env.EBS_STAFF_TOKEN;
-  return Boolean((adminToken && header === `Bearer ${adminToken}`) || (staffToken && header === `Bearer ${staffToken}`));
+  const token = process.env.EBS_ADMIN_TOKEN;
+  return Boolean(token && request.headers.get("authorization") === `Bearer ${token}`);
 }
 export async function GET(request: NextRequest) {
   if (!authorized(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
