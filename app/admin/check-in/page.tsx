@@ -30,7 +30,7 @@ export default function CheckInPage(){
    try{
     if(!navigator.mediaDevices?.getUserMedia)throw new Error("Camera access is not supported by this browser. Enter the reference manually.");
     stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
-    if(!active)return;
+    if(!active){stream?.getTracks().forEach(track=>track.stop());return;}
     const video=videoRef.current;
     const canvas=canvasRef.current;
     const context=canvas?.getContext("2d",{willReadFrequently:true});
