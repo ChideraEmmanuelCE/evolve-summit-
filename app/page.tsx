@@ -97,6 +97,8 @@ export default function Home() {
       <div className="hero-foot"><span>IDEAS INTO ACTION</span><span className="hero-foot-line"/><span>PEOPLE INTO POSSIBILITIES</span><span className="hero-foot-line"/><span>BUILT FOR WHAT'S NEXT</span></div>
     </section>
 
+    <div className="evolve-ticker" aria-label="EVOLVE Business Summit message"><div className="evolve-ticker-track"><span>BUILD BEYOND SURVIVAL</span><b>✳</b><span>IDEAS INTO ACTION</span><b>✳</b><span>PEOPLE INTO POSSIBILITIES</span><b>✳</b><span>BUILD BEYOND SURVIVAL</span><b>✳</b><span>IDEAS INTO ACTION</span><b>✳</b><span>PEOPLE INTO POSSIBILITIES</span><b>✳</b></div></div>
+
     <section data-reveal className="intro section-shell" id="summit">
       <div className="section-label"><span>01</span><b>WHY WE GATHER</b></div>
       <div className="intro-content"><p className="eyebrow blue">A DIFFERENT KIND OF BUSINESS SUMMIT</p><h2>We have learned to survive.<br/><span>Now it is time to build.</span></h2><div className="intro-lower"><p>Across Africa, brilliant people are building with limited resources, uncertain systems and relentless pressure. EVOLVE creates space to pause, learn from one another and leave with a clearer way forward.</p><div className="intro-note"><span>THE NEXT CHAPTER</span><b>Starts with<br/>a decision.</b><ArrowUpRight/></div></div></div>
@@ -105,6 +107,33 @@ export default function Home() {
     <section data-reveal className="statement">
       <div className="statement-inner"><span className="statement-kicker">THE EVOLVE POINT OF VIEW / 2027</span><h2>Less noise.<br/>More <em>clarity.</em><br/>Less motion.<br/>More <em>meaningful progress.</em></h2><div className="statement-bottom"><span>BUILD WITH PURPOSE.</span><span>MOVE WITH PEOPLE.</span><span>MAKE IT LAST.</span></div></div>
       <div className="statement-number">E<span>.</span></div>
+    </section>
+
+    <section data-reveal className="event-world" aria-label="The EVOLVE event identity">
+      <div className="event-world-copy">
+        <div className="section-label light"><span>02</span><b>MORE THAN A CONFERENCE</b></div>
+        <p className="eyebrow">THE ROOM. THE ENERGY. THE PEOPLE.</p>
+        <h2>A bold idea<br/>deserves a <em>bold room.</em></h2>
+        <p>EVOLVE is being shaped as a full event experience: a strong visual identity, purposeful conversations, practical learning and a room designed to bring ambitious people together.</p>
+        <div className="world-tags"><span>KEYNOTES</span><span>MASTERCLASSES</span><span>NETWORKING</span></div>
+      </div>
+      <div className="event-world-visual">
+        <div className="world-photo" role="img" aria-label="Business conference audience in a large auditorium">
+          <div className="world-photo-shade"></div>
+          <div className="world-photo-caption"><span>THE NEXT CHAPTER</span><b>STARTS IN THE ROOM.</b></div>
+        </div>
+        <div className="world-poster">
+          <span className="poster-topline">EVOLVE / BUSINESS SUMMIT / 2027</span>
+          <div className="poster-hash">#</div>
+          <div className="poster-wordmark">BUILDING<br/><em>BEYOND</em><br/>SURVIVAL.</div>
+          <span className="poster-edition">INAUGURAL EDITION · NIGERIA</span>
+        </div>
+        <div className="world-lanyard">
+          <div className="lanyard-loop"></div>
+          <div className="lanyard-card"><span>EVOLVE</span><b>BUILDER</b><small>BUSINESS SUMMIT / 2027</small><i>BUILD BEYOND.</i></div>
+        </div>
+        <div className="world-stamp">MARCH<br/><b>’27</b></div>
+      </div>
     </section>
 
     <section data-reveal className="experience section-shell" id="experience">
