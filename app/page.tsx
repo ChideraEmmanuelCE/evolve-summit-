@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X, Plus, Minus, MoveUpRight, Users, Lightbulb, Network, Mic2, CalendarDays, MapPin, Ticket, Check } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Menu, X, Plus, Minus, MoveUpRight, Users, Lightbulb, Network, Mic2, CalendarDays, MapPin, Check } from "lucide-react";
 
 const nav = [{ label: "The summit", href: "#summit" }, { label: "What to expect", href: "#experience" }, { label: "Programme", href: "#programme" }, { label: "Tickets", href: "#tickets" }];
 const tickets = [
@@ -83,12 +83,12 @@ export default function Home() {
       <div className="benefit-grid">
         <article data-reveal className="benefit-card"><div className="benefit-top"><span>01 / PERSPECTIVE</span><Lightbulb/></div><div className="benefit-index">01</div><h3>Think<br/>differently.</h3><p>Challenge familiar assumptions and see new possibilities in the work ahead.</p><ArrowUpRight className="benefit-arrow"/></article>
         <article data-reveal className="benefit-card benefit-blue"><div className="benefit-top"><span>02 / PRACTICE</span><MoveUpRight/></div><div className="benefit-index">02</div><h3>Build<br/>smarter.</h3><p>Explore business systems, sales, marketing and useful applications of AI.</p><ArrowUpRight className="benefit-arrow"/></article>
-        <article className="benefit-card"><div className="benefit-top"><span>03 / PEOPLE</span><Network/></div><div className="benefit-index">03</div><h3>Find your<br/>people.</h3><p>Connect with founders, professionals and ambitious people who understand the work.</p><ArrowUpRight className="benefit-arrow"/></article>
+        <article data-reveal className="benefit-card"><div className="benefit-top"><span>03 / PEOPLE</span><Network/></div><div className="benefit-index">03</div><h3>Find your<br/>people.</h3><p>Connect with founders, professionals and ambitious people who understand the work.</p><ArrowUpRight className="benefit-arrow"/></article>
       </div>
     </section>
 
     <section data-reveal className="programme" id="programme">
-      <div className="programme-shell"><div className="section-label light"><span>03</span><b>THE SUMMIT EXPERIENCE</b></div><div className="programme-layout"><div className="programme-intro"><p className="eyebrow">ONE DAY. FRESH PERSPECTIVES.</p><h2>From ideas<br/>to <em>action.</em></h2><p>A full-day experience designed to move from big-picture thinking to practical next steps. The final running order will be published when speakers and venue are confirmed.</p><a href="#tickets" className="outline-link">Explore ticket options <ArrowUpRight size={16}/></a></div><div className="programme-list">{[["09:00","Arrive & connect","Meet the room, find your people and set an intention for the day."],["SESSION 01","Learn & challenge","Keynotes and panel conversations on the realities of building."],["SESSION 02","Build & apply","Practical masterclasses on systems, sales, marketing and AI."],["CLOSE","Connect & move forward","Turn useful insights into relationships and next steps."]].map(([time,title,desc],i)=><div className="programme-row" key={time}><span>{time}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="programme-count">0{i+1}</span></div>)}</div></div></div>
+      <div className="programme-shell"><div className="section-label light"><span>03</span><b>THE SUMMIT EXPERIENCE</b></div><div className="programme-layout"><div className="programme-intro"><p className="eyebrow">ONE DAY. FRESH PERSPECTIVES.</p><h2>From ideas<br/>to <em>action.</em></h2><p>A full-day experience designed to move from big-picture thinking to practical next steps. The final running order will be published when speakers and venue are confirmed.</p><a href="#tickets" className="outline-link">Explore ticket options <ArrowUpRight size={16}/></a></div><div className="programme-list">{[["09:00","Arrive & connect","Meet the room, find your people and set an intention for the day."],["SESSION 01","Learn & challenge","Keynotes and panel conversations on the realities of building."],["SESSION 02","Build & apply","Practical masterclasses on systems, sales, marketing and AI."],["CLOSE","Connect & move forward","Turn useful insights into relationships and next steps."]].map(([time,title,desc],i)=><div data-reveal className="programme-row" key={time}><span>{time}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="programme-count">0{i+1}</span></div>)}</div></div></div>
     </section>
 
     <section data-reveal className="voices section-shell">
@@ -103,7 +103,7 @@ export default function Home() {
     </section>
 
     <section data-reveal className="partners">
-      <div className="section-label light"><span>06</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>Progress is<br/>a <em>team sport.</em></h2><p>Help create a room where Africa's next generation of business builders can learn, connect and move forward.</p></div><div className="partner-links"><a href="#contact"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a href="#contact"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a href="#contact"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
+      <div className="section-label light"><span>06</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>Progress is<br/>a <em>team sport.</em></h2><p>Help create a room where Africa's next generation of business builders can learn, connect and move forward.</p></div><div className="partner-links"><a data-reveal href="#contact"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a data-reveal href="#contact"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a data-reveal href="#contact"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
     </section>
 
     <section data-reveal className="faq section-shell">
