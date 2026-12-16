@@ -70,7 +70,7 @@ export default function AdminPage() {
         {error && <p className="admin-error" role="alert">{error}</p>}
         <button className="admin-action" disabled={loading || !token.trim()}>{loading ? "VERIFYING…" : "OPEN DASHBOARD"}</button>
       </form> : <>
-        <div className="admin-toolbar"><div><span className="admin-kicker">LIVE REGISTRATION OVERVIEW</span><h2>Summit snapshot</h2></div><div className="admin-actions"><Link className="admin-refresh" href="/admin/check-in"><ScanLine size={15}/> CHECK-IN</Link><button className="admin-refresh" onClick={() => void exportCsv()}><Download size={15}/> EXPORT CSV</button><button className="admin-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> REFRESH</button></div></div>
+        <div className="admin-toolbar"><div><span className="admin-kicker">LIVE REGISTRATION OVERVIEW</span><h2>Summit snapshot</h2></div><div className="admin-actions"><Link className="admin-refresh" href="/admin/check-in"><ScanLine size={15}/> CHECK-IN</Link><Link className="admin-refresh" href="/admin/applications">APPLICATIONS ↗</Link><button className="admin-refresh" onClick={() => void exportCsv()}><Download size={15}/> EXPORT CSV</button><button className="admin-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> REFRESH</button></div></div>
         <div className="admin-stats">
           <article><Users/><small>TOTAL REGISTRATIONS</small><b>{data.summary.total}</b></article>
           <article><CreditCard/><small>PAID TICKETS</small><b>{data.summary.paid}</b></article>
