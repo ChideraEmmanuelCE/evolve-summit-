@@ -80,8 +80,8 @@ export default function CheckInPage(){
  },[token]);
  function exportActivity(){
   const columns=["created_at","attendee_name","reference","action"];
-  const quote=(value:unknown)=>{const raw=String(value??"");const safe=/^[\\t\\r ]*[=+\\-@]/.test(raw)?"'"+raw:raw;return '"' + safe.replace(/"/g,'""') + '"';};
-  const csv=[columns.join(","),...filteredActivity.map(item=>columns.map(key=>quote(item[key as keyof Activity])).join(","))].join("\\r\\n");
+  const quote=(value:unknown)=>{const raw=String(value??"");const safe=/^[\t\r ]*[=+\-@]/.test(raw)?"'"+raw:raw;return '"' + safe.replace(/"/g,'""') + '"';};
+  const csv=[columns.join(","),...filteredActivity.map(item=>columns.map(key=>quote(item[key as keyof Activity])).join(","))].join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const anchor=document.createElement("a");anchor.href=url;anchor.download="evolve-summit-gate-check-ins.csv";anchor.click();URL.revokeObjectURL(url);
  }
  async function checkIn(e?:React.FormEvent){
