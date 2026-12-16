@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Menu, X, Plus, Minus, MoveUpRight, Users, Lightbulb, Network, Mic2, CalendarDays, MapPin, Check, BriefcaseBusiness, Target, Workflow, Sparkles, Handshake, Building2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Menu, X, Plus, Minus, MoveUpRight, Users, Lightbulb, Network, Mic2, CalendarDays, MapPin, Check, BriefcaseBusiness, Target, Workflow } from "lucide-react";
 
 const nav = [
   { label: "The summit", href: "#summit" },
