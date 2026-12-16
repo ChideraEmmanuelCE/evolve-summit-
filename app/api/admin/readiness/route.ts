@@ -18,6 +18,9 @@ export async function GET(request:NextRequest){
    ["incidents","Incident reporting table","event_incidents?select=id&limit=1","Apply migration 005."],
    ["event-day","Event-day task register","event_day_tasks?select=id&limit=1","Apply migration 008."],
    ["programme","Programme and stage scheduler","event_sessions?select=id&limit=1","Apply migration 010."],
+   ["speaker-ops","Speaker register","event_speakers?select=id&limit=1","Apply migration 012."],
+   ["stage-crew","Stage crew assignments","event_stage_crew?select=id&limit=1","Apply migration 012."],
+   ["stage-handover","Stage handover checklist","event_stage_handover_tasks?select=id&limit=1","Apply migration 012."],
    ["consent","Registration consent columns","event_registrations?select=privacy_notice_version,privacy_acknowledged_at,terms_version,terms_accepted_at&limit=1","Apply migration 006."]
   ] as const;
   const results=await Promise.all(tests.map(async([id,label,path,fix])=>({id,label,ok:await tableCheck(path),fix})));
