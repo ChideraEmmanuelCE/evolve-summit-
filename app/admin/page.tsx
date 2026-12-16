@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, RefreshCw, Users, CreditCard, CheckCircle2, Wallet, Search, LockKeyhole } from "lucide-react";
+import { ArrowLeft, RefreshCw, Users, CreditCard, CheckCircle2, Wallet, Search, LockKeyhole, Download, ScanLine } from "lucide-react";
 
 type Registration = {
   id: string; reference: string; full_name: string; email: string; phone: string;
@@ -24,7 +24,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
 
-  async function load() {
+  async function exportCsv() {\n    try { const response = await fetch("/api/admin/export", { headers: { Authorization: `Bearer ${token}` } }); if (!response.ok) { const result = await response.json(); throw new Error(result.error || "Export failed."); } const blob = await response.blob(); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "evolve-summit-attendees.csv"; anchor.click(); URL.revokeObjectURL(url); } catch (e) { setError(e instanceof Error ? e.message : "Export failed."); }\n  }\n\n  async function load() {
     setLoading(true); setError("");
     try {
       const response = await fetch("/api/admin/registrations", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
@@ -47,7 +47,7 @@ export default function AdminPage() {
         {error && <p className="admin-error" role="alert">{error}</p>}
         <button className="admin-action" disabled={loading || !token.trim()}>{loading ? "VERIFYING…" : "OPEN DASHBOARD"}</button>
       </form> : <>
-        <div className="admin-toolbar"><div><span className="admin-kicker">LIVE REGISTRATION OVERVIEW</span><h2>Summit snapshot</h2></div><button className="admin-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> REFRESH</button></div>
+        <div className="admin-toolbar"><div><span className="admin-kicker">LIVE REGISTRATION OVERVIEW</span><h2>Summit snapshot</h2></div><div className="admin-actions"><Link className="admin-refresh" href="/admin/check-in"><ScanLine size={15}/> CHECK-IN</Link><button className="admin-refresh" onClick={() => void exportCsv()}><Download size={15}/> EXPORT CSV</button><button className="admin-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> REFRESH</button></div></div>
         <div className="admin-stats">
           <article><Users/><small>TOTAL REGISTRATIONS</small><b>{data.summary.total}</b></article>
           <article><CreditCard/><small>PAID TICKETS</small><b>{data.summary.paid}</b></article>
