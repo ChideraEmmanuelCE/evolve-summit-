@@ -23,6 +23,32 @@ export async function POST(request:NextRequest){
    body:JSON.stringify({application_type,contact_name,organization:organization||null,email,phone,website:website||null,message,status:"received"})
   });
   const row=rows[0];
-  return NextResponse.json({ok:true,reference:`EV-${row.id.replace(/-/g,"").slice(0,10).toUpperCase()}`},{status:201});
+  let notificationSent=false;
+  const resendKey=process.env.RESEND_API_KEY;
+  const from=process.env.EBS_EMAIL_FROM;
+  const notifyTo=process.env.EBS_APPLICATION_NOTIFY_EMAIL;
+  if(resendKey&&from&&notifyTo){
+   const textBody=[
+    "A new EVOLVE Business Summit enquiry has been received.",
+    "",
+    `Type: ${application_type}`,
+    `Contact: ${contact_name}`,
+    `Organisation: ${organization||"Not supplied"}`,
+    `Email: ${email}`,
+    `Phone: ${phone}`,
+    `Website: ${website||"Not supplied"}`,
+    "",
+    "Message:",
+    message,
+    "",
+    `Application ID: ${row.id}`
+   ].join("\\n");
+   try{
+    const mail=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${resendKey}`,"Content-Type":"application/json"},body:JSON.stringify({from,to:[notifyTo],reply_to:email,subject:`EVOLVE Summit: new ${application_type} enquiry`,text:textBody})});
+    notificationSent=mail.ok;
+    if(!mail.ok)console.error("Application notification failed",await mail.text());
+   }catch(mailError){console.error("Application notification error",mailError);}
+  }
+  return NextResponse.json({ok:true,reference:`EV-${row.id.replace(/-/g,"").slice(0,10).toUpperCase()}`,notificationSent},{status:201});
  }catch(error){console.error("Summit application submission failed",error);return NextResponse.json({error:"We could not save your enquiry. Please try again later."},{status:500});}
 }
