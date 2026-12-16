@@ -24,6 +24,21 @@ export async function POST(request: NextRequest) {
       method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ checked_in_at: new Date().toISOString() })
     });
     if (!updated[0]) return NextResponse.json({ error: "This ticket has just been checked in by another staff member. Refresh the record." }, { status: 409 });
+    try {
+      await supabaseRequest("event_operation_logs", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({
+          registration_id: attendee.id,
+          reference: attendee.reference,
+          attendee_name: attendee.full_name,
+          action: "checked_in",
+          details: { ticket_type: attendee.ticket_type }
+        })
+      });
+    } catch (logError) {
+      console.error("Check-in audit log could not be written", logError);
+    }
     return NextResponse.json({ ok: true, attendee: updated[0] });
   } catch (error) {
     console.error("Check-in failed", error);
