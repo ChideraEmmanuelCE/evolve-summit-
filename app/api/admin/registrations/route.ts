@@ -44,11 +44,12 @@ export async function PATCH(request: NextRequest) {
     if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: "Invalid attendee record." }, { status: 400 });
 
     if (body.action === "cancel") {
-      const rows = await supabaseRequest<Array<{ id: string; status: string }>>(
-        "event_registrations?id=eq." + encodeURIComponent(id) + "&status=eq.pending&payment_status=in.(unpaid,pending)&checked_in_at=is.null&select=id,status",
+      const rows = await supabaseRequest<Array<{ id: string; status: string; reference: string; full_name: string }>>(
+        "event_registrations?id=eq." + encodeURIComponent(id) + "&status=eq.pending&payment_status=in.(unpaid,pending)&checked_in_at=is.null&select=id,status,reference,full_name",
         { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ status: "cancelled" }) }
       );
       if (!rows[0]) return NextResponse.json({ error: "This registration cannot be cancelled. Only unpaid, pending and not-yet-checked-in registrations are eligible." }, { status: 409 });
+      try { await supabaseRequest("event_operation_logs", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ registration_id: rows[0].id, reference: rows[0].reference, attendee_name: rows[0].full_name, action: "registration_cancelled", details: {} }) }); } catch (logError) { console.error("Cancellation audit log could not be written", logError); }
       return NextResponse.json({ ok: true, status: rows[0].status });
     }
 
@@ -59,11 +60,12 @@ export async function PATCH(request: NextRequest) {
       if (full_name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, "").length < 7) {
         return NextResponse.json({ error: "Enter a valid name, email address and phone number." }, { status: 400 });
       }
-      const rows = await supabaseRequest<Array<{ id: string }>>(
-        "event_registrations?id=eq." + encodeURIComponent(id) + "&select=id",
+      const rows = await supabaseRequest<Array<{ id: string; reference: string; full_name: string }>>(
+        "event_registrations?id=eq." + encodeURIComponent(id) + "&select=id,reference,full_name",
         { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ full_name, email, phone }) }
       );
       if (!rows[0]) return NextResponse.json({ error: "Attendee record not found." }, { status: 404 });
+      try { await supabaseRequest("event_operation_logs", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ registration_id: rows[0].id, reference: rows[0].reference, attendee_name: rows[0].full_name, action: "attendee_updated", details: { updated_fields: ["full_name", "email", "phone"] } }) }); } catch (logError) { console.error("Attendee update audit log could not be written", logError); }
       return NextResponse.json({ ok: true });
     }
     return NextResponse.json({ error: "Unsupported attendee action." }, { status: 400 });
