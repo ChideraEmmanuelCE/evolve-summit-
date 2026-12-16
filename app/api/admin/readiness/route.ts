@@ -17,6 +17,7 @@ export async function GET(request:NextRequest){
    ["rate-limit","Durable public form rate limits","public_rate_limits?select=key_hash&limit=1","Apply migration 004."],
    ["incidents","Incident reporting table","event_incidents?select=id&limit=1","Apply migration 005."],
    ["event-day","Event-day task register","event_day_tasks?select=id&limit=1","Apply migration 008."],
+   ["programme","Programme and stage scheduler","event_sessions?select=id&limit=1","Apply migration 010."],
    ["consent","Registration consent columns","event_registrations?select=privacy_notice_version,privacy_acknowledged_at,terms_version,terms_accepted_at&limit=1","Apply migration 006."]
   ] as const;
   const results=await Promise.all(tests.map(async([id,label,path,fix])=>({id,label,ok:await tableCheck(path),fix})));
