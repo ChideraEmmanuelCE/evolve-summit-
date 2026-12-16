@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { hasDatabaseConfig, supabaseRequest } from "@/lib/server/supabase-rest";
+import { enforcePublicRateLimit } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
 const ticketPrices: Record<string, number> = { explorer: 7000, creator: 15000, executive: 55000 };
@@ -10,6 +11,8 @@ function clean(value: unknown, max = 160) { return typeof value === "string" ? v
 export async function POST(request: NextRequest) {
   if (process.env.EBS_REGISTRATION_OPEN !== "true") return NextResponse.json({ error: "Registration is not open yet. Please check back after the organisers announce the official launch." }, { status: 503 });
   if (!hasDatabaseConfig()) return NextResponse.json({ error: "Registration is temporarily unavailable." }, { status: 503 });
+  const rateLimitResponse = await enforcePublicRateLimit(request, "registration", 5, 900);
+  if (rateLimitResponse) return rateLimitResponse;
 
   try {
     const body = await request.json();
