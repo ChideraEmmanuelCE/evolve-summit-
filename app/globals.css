@@ -975,3 +975,22 @@ html{scroll-padding-top:125px}
 .speaker-ops-empty{padding:20px;border:1px dashed var(--line);color:var(--muted);font-size:10px;line-height:1.6}
 @media(max-width:760px){.speaker-ops-columns{grid-template-columns:1fr}.speaker-ops-columns>.handover-section{grid-column:1}.speaker-ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.speaker-ops-toolbar{align-items:flex-start;flex-direction:column}.speaker-ops-form{grid-template-columns:1fr;padding:15px}.speaker-ops-form>label.wide,.speaker-ops-form-head,.speaker-ops-form-foot{grid-column:1}.speaker-ops-form-head,.speaker-ops-form-foot{align-items:flex-start;flex-direction:column}.speaker-ops-form-foot .admin-action{width:100%}.speaker-ops-card{grid-template-columns:1fr}.speaker-ops-controls{max-width:none}.speaker-ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Reference-content additions: speaker placeholders, masterclasses and networking */
+.speaker-placeholder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0 18px}
+.speaker-placeholder{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.speaker-placeholder span,.speaker-placeholder small{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.speaker-placeholder b{font-size:13px;letter-spacing:.06em}
+.masterclass-block{margin-top:70px;padding-top:42px;border-top:1px solid rgba(255,255,255,.18)}
+.masterclass-block h2{font-size:clamp(30px,4vw,54px);line-height:1.08;margin:14px 0 30px}
+.masterclass-block h2 em{color:var(--signal);font-style:normal}
+.session-topics{margin-top:54px}
+.partner-area{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:13px}
+.partner-area span{font-family:var(--mono);color:var(--signal);font-size:10px}
+.networking-points{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:32px 0}
+.networking-point{min-height:150px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.networking-point span{font-family:var(--mono);font-size:11px;color:var(--blue2)}
+.networking-point b{font-size:15px;line-height:1.35}
+.networking-point svg{align-self:flex-end}
+@media(max-width:760px){.speaker-placeholder-grid{grid-template-columns:1fr}.networking-points{grid-template-columns:repeat(2,minmax(0,1fr))}.networking-point{min-height:125px}.masterclass-block{margin-top:46px;padding-top:30px}}
