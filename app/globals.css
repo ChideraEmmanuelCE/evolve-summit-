@@ -1001,3 +1001,23 @@ html{scroll-padding-top:125px}
 .hero-action-secondary{border:1px solid currentColor;color:inherit}
 .hero-action-primary:hover,.hero-action-secondary:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.hero-action-primary,.hero-action-secondary{transition:none}}
+
+
+/* Reference-site photography and confirmed-photo placeholders */
+.hero-side{background-image:linear-gradient(180deg,rgba(5,11,61,.72),rgba(5,11,61,.88)),url("https://evolve-business-summit.lovable.app/__l5e/assets-v1/e019c068-ee8b-4f45-af63-243b49c68322/summit-hero.jpg");background-position:center;background-size:cover}
+.world-photo{background-image:linear-gradient(180deg,rgba(7,11,54,.02),rgba(7,11,54,.72))}
+.world-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.intro-reference-photo{width:min(190px,28%);min-width:145px;margin:0;align-self:stretch;display:flex;flex-direction:column;gap:8px}
+.intro-reference-photo img{width:100%;height:100%;min-height:160px;max-height:220px;object-fit:cover}
+.intro-reference-photo figcaption,.networking-photo>span,.volunteer-feature-photo>span{font:8px var(--mono);letter-spacing:.12em;color:var(--blue)}
+.audience-card-photo{width:100%;height:132px;object-fit:cover;margin:0 0 18px}
+.speaker-placeholder{padding:12px;min-width:0}
+.speaker-photo-placeholder{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;border:1px dashed rgba(255,255,255,.28);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));color:#a9c7ff}
+.speaker-photo-placeholder span{font:8px var(--mono);letter-spacing:.12em;color:#d7e5ff}
+.networking-photo,.volunteer-feature-photo{position:relative;overflow:hidden;margin:28px 0 8px;min-height:240px;background:#071b3b}
+.networking-photo img,.volunteer-feature-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.networking-photo:after,.volunteer-feature-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,61,.72),rgba(5,11,61,.12))}
+.networking-photo>span,.volunteer-feature-photo>span{position:absolute;z-index:1;left:22px;bottom:20px;color:#fff}
+.volunteer-feature-photo{margin:32px 0 22px;min-height:270px}
+.footer-official-logo{display:block;width:104px;height:auto;max-height:42px;object-fit:contain}
+@media(max-width:700px){.intro-reference-photo{width:100%;max-width:360px;min-width:0}.intro-reference-photo img{height:190px}.speaker-photo-placeholder{height:125px}.networking-photo{min-height:190px}.volunteer-feature-photo{min-height:210px}}
