@@ -115,6 +115,7 @@ export default function Home() {
           <h1>BUILDING<br/><em>BEYOND</em><br/>SURVIVAL<span className="blue-period">.</span></h1>
           <div className="hero-bottom">
             <p>A gathering for people ready to move beyond survival, build with intention and shape what comes next.</p>
+            <div className="hero-actions"><a href="/register" className="hero-action-primary">Get your ticket <ArrowUpRight size={16}/></a><a href="/get-involved?type=sponsor" className="hero-action-secondary">Become a sponsor <ArrowUpRight size={16}/></a></div>
             <a href="#summit" className="discover-link"><span>DISCOVER EVOLVE</span><ArrowDownRight size={19}/></a>
           </div>
         </div>

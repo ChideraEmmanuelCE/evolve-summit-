@@ -994,3 +994,10 @@ html{scroll-padding-top:125px}
 .networking-point b{font-size:15px;line-height:1.35}
 .networking-point svg{align-self:flex-end}
 @media(max-width:760px){.speaker-placeholder-grid{grid-template-columns:1fr}.networking-points{grid-template-columns:repeat(2,minmax(0,1fr))}.networking-point{min-height:125px}.masterclass-block{margin-top:46px;padding-top:30px}}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+.hero-action-primary,.hero-action-secondary{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;padding:14px 17px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s ease,background .2s ease}
+.hero-action-primary{background:var(--signal);color:#07102f}
+.hero-action-secondary{border:1px solid currentColor;color:inherit}
+.hero-action-primary:hover,.hero-action-secondary:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.hero-action-primary,.hero-action-secondary{transition:none}}
