@@ -4,29 +4,61 @@ import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Menu, X, Plus, Minus, MoveUpRight, Users, Lightbulb, Network, Mic2, CalendarDays, MapPin, Check, BriefcaseBusiness, Target, Workflow } from "lucide-react";
 
 const nav = [
-  { label: "The summit", href: "#summit" },
+  { label: "About EBS", href: "#summit" },
+  { label: "Speakers", href: "#speakers" },
   { label: "Experience", href: "#experience" },
   { label: "Programme", href: "#programme" },
-  { label: "Speakers", href: "#speakers" },
+  { label: "Sponsorship", href: "#sponsorship" },
+  { label: "Volunteers", href: "#volunteers" },
+  { label: "Contact", href: "#contact" },
   { label: "Tickets", href: "#tickets" }
 ];
 const tickets = [
-  { name: "Explorer", price: "₦7,000", note: "A seat in the room.", perks: ["Full-day summit access", "Keynotes and panel sessions", "Community networking"] },
-  { name: "Creator", price: "₦15,000", regular: "₦20,000", note: "For people ready to put ideas to work.", perks: ["Everything in Explorer", "Practical masterclass access", "Priority networking zone", "Digital event resources"], featured: true },
-  { name: "Executive", price: "₦55,000", regular: "₦60,000", note: "A closer seat to the conversation.", perks: ["Everything in Creator", "Executive networking experience", "Reserved premium seating", "Speaker interaction opportunity"] }
+  { name: "Explorer", price: "₦7,000", note: "Your entry point into the EVOLVE experience.", includes: "What this pass includes will be announced by the organisers." },
+  { name: "Creator", price: "₦15,000", regular: "₦20,000", note: "For individuals ready to invest in their learning, connections and growth.", includes: "Early bird price. Regular price ₦20,000. Pass inclusions will be announced by the organisers.", featured: true },
+  { name: "Executive", price: "₦55,000", regular: "₦60,000", note: "A premium participation category for individuals seeking an elevated summit experience.", includes: "Early bird price. Regular price ₦60,000. Pass inclusions will be announced by the organisers." }
 ];
 const audience = [
-  { icon: BriefcaseBusiness, title: "Founders & operators", copy: "Build stronger foundations, make better decisions and create businesses that can grow beyond the founder." },
-  { icon: Target, title: "Professionals & leaders", copy: "Bring fresh thinking to your work, sharpen your leadership and expand your professional perspective." },
-  { icon: Lightbulb, title: "Creators & innovators", copy: "Turn ideas, skills and creative energy into useful products, services and opportunities." },
-  { icon: Users, title: "Students & emerging talent", copy: "Learn from people doing the work and build relationships that can shape your next move." }
+  { icon: Lightbulb, title: "Aspiring Entrepreneurs", copy: "People with business ideas who want to understand how to start, structure and build sustainable businesses." },
+  { icon: BriefcaseBusiness, title: "Business Owners", copy: "Entrepreneurs looking for better strategies, fresh perspectives and opportunities to grow or scale their businesses." },
+  { icon: Target, title: "Young Professionals", copy: "Individuals looking to develop their capabilities, improve their decision-making and advance professionally." },
+  { icon: Users, title: "Ambitious Young People", copy: "People who want to discover opportunities, develop valuable skills and position themselves for the future." },
+  { icon: Network, title: "Emerging Leaders", copy: "Individuals interested in developing their leadership capacity and learning how to build and manage people and organisations." },
+  { icon: Workflow, title: "Career and Business Explorers", copy: "People interested in entrepreneurship, business development and discovering new possibilities." }
 ];
+const benefits = [
+  ["Practical Business Knowledge", "Learn from experienced professionals and gain insights you can apply to your business, career and personal development."],
+  ["Better Thinking and Decision-Making", "Explore mental models, critical thinking and strategic approaches to solving problems and recognising opportunities."],
+  ["Business Growth Insights", "Understand the principles of business development, strategic planning, leadership and sustainable growth."],
+  ["Meaningful Networking", "Connect with entrepreneurs, professionals, business owners and ambitious individuals from different backgrounds."],
+  ["Business and Funding Opportunities", "Discover business development resources, potential funding pathways and opportunities to connect with relevant stakeholders."],
+  ["Continued Learning", "Discover the DLI Business Academy and its vision for providing structured business education, entrepreneurship and leadership development."]
+];
+const masterclasses = [
+  ["Business Structures & Systems", "Learn how to build the structures, processes, and systems that help businesses operate effectively and grow sustainably."],
+  ["Sales & Marketing", "Explore practical strategies for attracting customers, communicating value, improving conversions, and growing revenue."],
+  ["Leveraging Artificial Intelligence", "Discover how to use AI tools and workflows to improve productivity, streamline operations, and unlock new business opportunities."]
+];
+const sessions = [
+  ["Mental Models", "Understanding how we think, interpret information, make decisions and approach problems."],
+  ["Business Vision & Planning", "Developing a clear business vision and translating aspirations into practical strategies and achievable goals."],
+  ["The Limits of the Obvious", "Why what you know may be the very thing holding you back."]
+];
+const expected = ["Three keynote presentations", "Practical teaching sessions", "Interactive audience engagement", "Question-and-answer sessions", "Business networking", "Business exhibition and vendor opportunities", "Introduction to DLI Business Academy", "Opportunities to connect with speakers and other builders"];
+const partnershipAreas = ["Financial sponsorship", "Media and publicity partnerships", "Technology and equipment support", "Venue and logistics support", "Refreshments and hospitality", "Business exhibition partnerships", "Training and educational partnerships", "Other strategic collaborations"];
+const volunteerBenefits = ["Event planning and execution", "Event marketing and digital promotion", "Community engagement", "Communication and teamwork", "Event coordination and operations", "Creative and promotional activities", "Certifications"];
 const faqs = [
-  ["When and where is EVOLVE taking place?", "The inaugural summit is planned for March 2027 in Nigeria. The exact date and venue will be announced once confirmed."],
-  ["Who is the summit for?", "Founders, entrepreneurs, professionals, creators, students and emerging leaders who want to build with more clarity and intention."],
-  ["What will the programme cover?", "The planned focus areas include business structures and systems, sales and marketing, practical applications of AI, leadership and meaningful networking. The final agenda will be announced later."],
-  ["Can I register or pay now?", "Not yet. The ticket tiers and prices shown are proposed and remain subject to organiser approval. Registration and payment are not open."],
-  ["Who is speaking?", "Confirmed keynote speakers, panelists and masterclass leaders will be announced on this website."]
+  ["What is EVOLVE Business Summit?", "EVOLVE Business Summit is a business and personal development gathering designed to equip aspiring entrepreneurs, existing business owners, professionals and ambitious individuals with the knowledge, perspectives and practical skills required to think strategically, identify opportunities and build successful ventures in Nigeria."],
+  ["Who should attend EBS?", "The summit is designed for aspiring entrepreneurs, business owners, young professionals, ambitious young people, emerging leaders, and people exploring career and business opportunities."],
+  ["When and where will the summit take place?", "The inaugural edition is planned for March 2027 in Nigeria. The exact date and venue will be announced by the organisers."],
+  ["How much does registration cost?", "The proposed ticket prices are Explorer ₦7,000, Creator ₦15,000 early bird (₦20,000 regular), and Executive ₦55,000 early bird (₦60,000 regular). Pricing and availability remain subject to official confirmation."],
+  ["What is included in each ticket category?", "Ticket inclusions will be announced by the organisers. Please check official event updates before making plans."],
+  ["Can I attend if I don't currently own a business?", "Yes. EBS is also for aspiring entrepreneurs, young professionals, ambitious young people, emerging leaders and career or business explorers."],
+  ["Will there be practical training sessions?", "Yes. The planned masterclasses cover business structures and systems, sales and marketing, and leveraging artificial intelligence."],
+  ["Will the event feature networking opportunities?", "Yes. The summit is designed to help attendees connect with entrepreneurs, business owners, professionals and ambitious individuals, exchange ideas and discover potential collaborations."],
+  ["How can I become a sponsor?", "Use the sponsorship enquiry form on this website to tell the organising team about your organisation and the support you are considering. A submission is an enquiry, not a sponsorship agreement."],
+  ["How can I become a volunteer?", "Use the volunteer enquiry form to share your skills, availability and interest in supporting event planning, marketing, community engagement, communications or operations."],
+  ["How can I contact the organisers?", "Official email, WhatsApp and social contact details will be published once confirmed."]
 ];
 
 export default function Home() {
@@ -70,7 +102,7 @@ export default function Home() {
       <a className="brand" href="#top" aria-label="EVOLVE Business Summit home" onClick={()=>setMenuOpen(false)}><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={21} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a>
       <span className="island-status" aria-hidden="true"><i/> 2027 EDITION</span>
       <button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X size={21} strokeWidth={2}/> : <Menu size={21} strokeWidth={2}/>}</button>
-      <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}<ArrowUpRight size={13}/></a>)}<a className="header-cta" href="#tickets" onClick={()=>setMenuOpen(false)}>Explore tickets <ArrowUpRight size={15}/></a></nav>
+      <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}<ArrowUpRight size={13}/></a>)}<a className="header-cta" href="/register" onClick={()=>setMenuOpen(false)}>Get your ticket <ArrowUpRight size={15}/></a></nav>
     </header>
     {menuOpen&&<button className="nav-scrim" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/ >}
 
@@ -101,7 +133,7 @@ export default function Home() {
 
     <section data-reveal className="intro section-shell" id="summit">
       <div className="section-label"><span>01</span><b>WHY WE GATHER</b></div>
-      <div className="intro-content"><p className="eyebrow blue">A DIFFERENT KIND OF BUSINESS SUMMIT</p><h2>We have learned to survive.<br/><span>Now it is time to build.</span></h2><div className="intro-lower"><p>Across Africa, brilliant people are building with limited resources, uncertain systems and relentless pressure. EVOLVE creates space to pause, learn from one another and leave with a clearer way forward.</p><div className="intro-note"><span>THE NEXT CHAPTER</span><b>Starts with<br/>a decision.</b><ArrowUpRight/></div></div></div>
+      <div className="intro-content"><p className="eyebrow blue">INTRODUCING EBS</p><h2>What exactly is<br/><span>EVOLVE Business Summit?</span></h2><div className="intro-lower"><p>EVOLVE Business Summit is a business and personal development gathering designed to equip aspiring entrepreneurs, existing business owners, professionals and ambitious individuals with the knowledge, perspectives and practical skills required to think strategically, identify opportunities and build successful ventures in Nigeria. Organised by Blue Horizon Organization, EBS brings together experienced business professionals, entrepreneurs and industry experts for a day of practical learning, meaningful conversations, networking and business development. This is more than a gathering to hear inspiring stories. It is an opportunity to gain knowledge, ask questions, discover opportunities and connect with people who are building.</p><div className="intro-note"><span>THE NEXT CHAPTER</span><b>Starts with<br/>a decision.</b><ArrowUpRight/></div></div></div>
     </section>
 
     <section data-reveal className="statement">
@@ -137,12 +169,8 @@ export default function Home() {
     </section>
 
     <section data-reveal className="experience section-shell" id="experience">
-      <div className="section-heading"><div><div className="section-label"><span>03</span><b>WHAT YOU TAKE HOME</b></div><h2>Make the room<br/><span>work for you.</span></h2></div><p>A focused experience built around perspective, practical business knowledge and relationships that can help turn ambition into progress.</p></div>
-      <div className="benefit-grid">
-        <article data-reveal className="benefit-card"><div className="benefit-top"><span>01 / PERSPECTIVE</span><Lightbulb/></div><div className="benefit-index">01</div><h3>Think<br/>differently.</h3><p>Challenge familiar assumptions and see new possibilities in the work ahead.</p><ArrowUpRight className="benefit-arrow"/></article>
-        <article data-reveal className="benefit-card benefit-blue"><div className="benefit-top"><span>02 / PRACTICE</span><Workflow/></div><div className="benefit-index">02</div><h3>Build<br/>smarter.</h3><p>Explore business systems, sales, marketing and useful applications of AI.</p><ArrowUpRight className="benefit-arrow"/></article>
-        <article data-reveal className="benefit-card"><div className="benefit-top"><span>03 / PEOPLE</span><Network/></div><div className="benefit-index">03</div><h3>Find your<br/>people.</h3><p>Connect with founders, professionals and ambitious people who understand the work.</p><ArrowUpRight className="benefit-arrow"/></article>
-      </div>
+      <div className="section-heading"><div><div className="section-label"><span>03</span><b>WHAT YOU STAND TO GAIN</b></div><h2>More than knowledge.<br/><span>More than connections.</span></h2></div><p>A day at EVOLVE is an opportunity to gain perspectives, acquire practical knowledge and make connections that can influence your next move.</p></div>
+      <div className="benefit-grid">{benefits.map(([title,copy],i)=><article data-reveal className={i===1?"benefit-card benefit-blue":"benefit-card"} key={title}><div className="benefit-top"><span>0{i+1} / OUTCOME</span>{i===3?<Network/>:i===4?<Target/>:i===5?<Lightbulb/>:<Workflow/>}</div><div className="benefit-index">0{i+1}</div><h3>{title}</h3><p>{copy}</p><ArrowUpRight className="benefit-arrow"/></article>)}</div>
     </section>
 
     <section data-reveal className="audience section-shell" id="audience">
@@ -151,38 +179,39 @@ export default function Home() {
     </section>
 
     <section data-reveal className="programme" id="programme">
-      <div className="programme-shell"><div className="section-label light"><span>05</span><b>THE SUMMIT EXPERIENCE</b></div><div className="programme-layout"><div className="programme-intro"><p className="eyebrow">ONE DAY. NEW POSSIBILITIES.</p><h2>From ideas<br/>to <em>action.</em></h2><p>A full-day programme moving from bold ideas to useful execution. Session details and timings will be confirmed with the speaker lineup and venue.</p><a href="#tickets" className="outline-link">Explore ticket options <ArrowUpRight size={16}/></a></div><div className="programme-list">{[["ARRIVAL","Arrive & connect","Meet the room, find your people and set an intention for the day."],["SESSION 01","Learn & challenge","Keynotes and panel conversations on the realities of building."],["SESSION 02","Build & apply","Practical masterclasses on systems, sales, marketing and AI."],["CLOSING","Connect & move forward","Turn useful insights into relationships and next steps."]].map(([time,title,desc],i)=><div data-reveal className="programme-row" key={time}><span>{time}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="programme-count">0{i+1}</span></div>)}</div></div></div>
+      <div className="programme-shell"><div className="section-label light"><span>05</span><b>WHAT TO EXPECT</b></div><div className="programme-layout"><div className="programme-intro"><p className="eyebrow">A FULL DAY OF LEARNING, CONNECTIONS AND POSSIBILITIES</p><h2>Ideas that<br/>move into <em>action.</em></h2><p>Featuring three keynote presentations, practical teaching sessions, interactive audience engagement, question-and-answer sessions, business networking, business exhibition and vendor opportunities, an introduction to DLI Business Academy, and opportunities to connect with speakers and other builders.</p><a href="/register" className="outline-link">Get your ticket <ArrowUpRight size={16}/></a></div><div className="programme-list">{expected.map((item,i)=><div data-reveal className="programme-row" key={item}><span>0{i+1}</span><div><h3>{item}</h3><p>{i===0?"Three keynote presentations from speakers to be announced.":i===4?"Meet entrepreneurs, professionals, business owners and ambitious individuals.":"Details and timings will be confirmed by the organisers."}</p></div><span className="programme-count">0{i+1}</span></div>)}</div></div><div className="masterclass-block"><p className="eyebrow">EVOLVE MASTERCLASS</p><h2>Practical knowledge. Real-world skills.<br/><em>Better business decisions.</em></h2><div className="audience-grid">{masterclasses.map(([title,copy],i)=><article className="audience-card" key={title}><div className="audience-card-top"><span>MASTERCLASS 0{i+1}</span><Lightbulb size={21}/></div><h3>{title}</h3><p>{copy}</p></article>)}</div></div><div className="masterclass-block session-topics"><p className="eyebrow">EXPLORE THE SESSIONS</p><h2>Ideas that challenge.<br/><em>Knowledge that empowers.</em></h2><div className="audience-grid">{sessions.map(([title,copy],i)=><article className="audience-card" key={title}><div className="audience-card-top"><span>SESSION 0{i+1}</span><span>TO BE ANNOUNCED</span></div><h3>{title}</h3><p>{copy}</p><small>SPEAKER / TO BE ANNOUNCED</small></article>)}</div></div></div>
     </section>
 
     <section data-reveal className="voices section-shell" id="speakers">
       <div className="voices-art"><div className="voices-art-top"><span>THE PEOPLE</span><span>THE IDEAS</span></div><div className="voices-letters">VO<br/>ICES<span>.</span></div><div className="voices-art-bottom"><span>EVOLVE BUSINESS SUMMIT</span><span>2027 / NIGERIA</span></div></div>
-      <div className="voices-copy"><div className="section-label"><span>06</span><b>THE VOICES</b></div><p className="eyebrow blue">GOOD IDEAS NEED GOOD CONVERSATIONS</p><h2>Learn from<br/><span>the doers.</span></h2><p>The summit will bring together experienced founders, operators and professionals for honest conversations about building, leading and creating lasting value. Confirmed names will be published here.</p><div className="voice-types"><span><Mic2/> KEYNOTE SPEAKERS</span><span><Users/> PANEL CONVERSATIONS</span><span><Lightbulb/> MASTERCLASS LEADERS</span></div><small>LINEUP TO BE ANNOUNCED</small></div>
+      <div className="voices-copy"><div className="section-label"><span>06</span><b>MEET THE SPEAKERS</b></div><p className="eyebrow blue">GOOD IDEAS NEED GOOD CONVERSATIONS</p><h2>Meet the minds<br/><span>behind the conversations.</span></h2><p>Learn from experienced entrepreneurs, business professionals and thought leaders bringing practical knowledge, unique perspectives and valuable lessons to the table.</p><div className="voice-types"><span><Mic2/> KEYNOTE SPEAKERS</span><span><Users/> PANELISTS</span><span><Lightbulb/> FACILITATORS</span></div><div className="speaker-placeholder-grid">{["KEYNOTE 01","KEYNOTE 02","KEYNOTE 03","PANELIST 01","PANELIST 02","PANELIST 03","PANELIST 04"].map(label=><div className="speaker-placeholder" key={label}><span>{label}</span><b>TO BE ANNOUNCED</b><small>Speaker details will be shared soon.</small></div>)}</div><small>LINEUP TO BE ANNOUNCED</small></div>
     </section>
 
     <section data-reveal className="tickets section-shell" id="tickets">
       <div className="section-heading"><div><div className="section-label"><span>07</span><b>YOUR PLACE IN THE ROOM</b></div><h2>Choose your<br/><span>way to EVOLVE.</span></h2></div><p>Three proposed ways to experience the inaugural summit. Pricing and inclusions remain subject to organiser approval.</p></div>
-      <div className="ticket-grid">{tickets.map((t,i)=><article data-reveal className={t.featured?"ticket-card ticket-featured":"ticket-card"} key={t.name}><div className="ticket-card-head"><span>0{i+1} / ACCESS</span>{t.featured&&<b>FEATURED</b>}</div><h3>{t.name}</h3><p>{t.note}</p><div className="ticket-amount">{t.price}{t.regular&&<del>{t.regular}</del>}</div><small className="ticket-unit">PROPOSED PRICE · PER PERSON</small><div className="ticket-separator"/><ul>{t.perks.map(p=><li key={p}><Check size={14}/>{p}</li>)}</ul><a href="/register" className="ticket-link">View registration preview <ArrowUpRight size={16}/></a></article>)}</div>
+      <div className="ticket-grid">{tickets.map((t,i)=><article data-reveal className={t.featured?"ticket-card ticket-featured":"ticket-card"} key={t.name}><div className="ticket-card-head"><span>0{i+1} / PASS</span>{t.featured&&<b>EARLY BIRD</b>}</div><h3>{t.name} Pass</h3><p>{t.note}</p><div className="ticket-amount">{t.price}{t.regular&&<del>{t.regular}</del>}</div>{t.regular&&<small className="ticket-unit">EARLY BIRD · REGULAR {t.regular}</small>}<div className="ticket-separator"/><p>{t.includes}</p><a href="/register" className="ticket-link">Get {t.name} Pass <ArrowUpRight size={16}/></a></article>)}</div>
       <p className="ticket-disclaimer">Registration and payment are not open yet. Prices, benefits, availability and terms remain subject to organiser confirmation. No payment is collected on this preview.</p>
     </section>
 
-    <section data-reveal className="partners">
-      <div className="section-label light"><span>08</span><b>BUILD WITH US</b></div><div className="partners-layout"><div><h2>The future is<br/><em>built together.</em></h2><p>Join the team shaping a practical, ambitious gathering for Africa’s next generation of business builders.</p></div><div className="partner-links"><a data-reveal href="/get-involved?type=sponsor"><span>01</span> SPONSOR THE SUMMIT <ArrowUpRight/></a><a data-reveal href="/get-involved?type=partner"><span>02</span> BECOME A PARTNER <ArrowUpRight/></a><a data-reveal href="/get-involved?type=volunteer"><span>03</span> VOLUNTEER WITH US <ArrowUpRight/></a><small>Enquiry contacts will be published soon.</small></div></div>
+    <section data-reveal className="partners" id="sponsorship">
+      <div className="section-label light"><span>08</span><b>SPONSORSHIP / PARTNERSHIP</b></div><div className="partners-layout"><div><h2>Partner with us.<br/><em>Create impact.</em></h2><p>EVOLVE Business Summit provides an opportunity for organisations, brands, businesses and individuals to connect with an ambitious audience, support business development and contribute to an environment where ideas, knowledge and opportunities can thrive. We welcome partnerships and sponsorship from organisations interested in entrepreneurship, business development, education, innovation and leadership.</p><a href="/get-involved?type=sponsor" className="outline-link">Discuss a partnership <ArrowUpRight size={16}/></a><p>Sponsorship deck will be available here soon.</p></div><div className="partner-links"><span className="footer-heading">POSSIBLE PARTNERSHIP AREAS</span>{partnershipAreas.map((item,i)=><div className="partner-area" key={item}><span>0{i+1}</span>{item}</div>)}<small>Your partnership is more than visibility. It is an opportunity to contribute to growth.</small></div></div>
     </section>
+    <section data-reveal className="audience section-shell" id="volunteers"><div className="section-heading"><div><div className="section-label"><span>09</span><b>VOLUNTEER WITH EVOLVE</b></div><h2>Be part of the team<br/><span>behind the experience.</span></h2></div><p>We're bringing together passionate, committed and enthusiastic individuals who want to contribute to the success of EVOLVE Business Summit while gaining practical experience along the way.</p></div><div className="audience-grid">{volunteerBenefits.map((item,i)=><article className="audience-card" key={item}><div className="audience-card-top"><span>0{i+1} / VOLUNTEER</span><Check size={20}/></div><h3>{item}</h3><p>Gain hands-on experience while contributing to the planning and delivery of the summit.</p></article>)}</div><p>Volunteers will have opportunities to work on real projects, contribute to actual event activities and build practical experience that can strengthen their portfolios.</p><a href="/get-involved?type=volunteer" className="ticket-link">Join the Evolve team <ArrowUpRight size={16}/></a></section>
 
     <section data-reveal className="faq section-shell">
-      <div className="section-label"><span>09</span><b>GOOD TO KNOW</b></div><div className="faq-layout"><h2>Questions.<br/><span>Clear answers.</span></h2><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i} aria-controls={`faq-answer-${i}`}><span>{q}</span>{faqOpen===i?<Minus/>:<Plus/>}</button>{faqOpen===i&&<p id={`faq-answer-${i}`}>{a}</p>}</div>)}</div></div>
+      <div className="section-label"><span>10</span><b>GOOD TO KNOW</b></div><div className="faq-layout"><h2>Questions.<br/><span>Clear answers.</span></h2><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i} aria-controls={`faq-answer-${i}`}><span>{q}</span>{faqOpen===i?<Minus/>:<Plus/>}</button>{faqOpen===i&&<p id={`faq-answer-${i}`}>{a}</p>}</div>)}</div></div>
     </section>
 
     <footer id="contact" className="site-footer">
       <div className="footer-main">
         <div className="footer-brand-column">
           <a className="brand footer-brand" href="#top" aria-label="EVOLVE Business Summit home"><span className="brand-symbol" aria-hidden="true"><MoveUpRight size={24} strokeWidth={3}/></span><span className="brand-name">EVOLVE<small>BUSINESS SUMMIT</small></span></a>
-          <p className="footer-description">A gathering for people ready to move beyond survival, build with intention and shape what comes next.</p>
+          <p className="footer-description">A business and personal development gathering equipping entrepreneurs, professionals and ambitious individuals to think strategically, identify opportunities and build successful ventures in Nigeria.</p>
           <span className="footer-organiser">ORGANISED BY<br/><b>BLUE HORIZON ORGANIZATION</b></span>
         </div>
         <div className="footer-column"><span className="footer-heading">EXPLORE</span><a href="#summit">The summit</a><a href="#experience">The experience</a><a href="#programme">Programme</a><a href="#speakers">Speakers</a><a href="#tickets">Ticket options</a></div>
         <div className="footer-column"><span className="footer-heading">GET INVOLVED</span><a href="#tickets">Attend the summit</a><a href="/get-involved?type=sponsor">Sponsor the summit</a><a href="/get-involved?type=partner">Become a partner</a><a href="/get-involved?type=volunteer">Volunteer with us</a></div>
-        <div className="footer-event-column"><span className="footer-heading">EVENT DETAILS</span><div className="footer-event-detail"><small>WHEN</small><b>March 2027</b><span>Exact date to be announced</span></div><div className="footer-event-detail"><small>WHERE</small><b>Nigeria</b><span>Venue to be announced</span></div><a href="#tickets" className="footer-event-cta">EXPLORE TICKETS <ArrowUpRight size={15}/></a></div>
+        <div className="footer-event-column"><span className="footer-heading">EVENT DETAILS</span><div className="footer-event-detail"><small>WHEN</small><b>March 2027 · 9:00 AM</b><span>Exact date to be announced</span></div><div className="footer-event-detail"><small>WHERE</small><b>Nigeria</b><span>Venue to be announced</span></div><div className="footer-event-detail"><small>CONTACT</small><b>Email / WhatsApp / Social</b><span>To be confirmed</span></div><a href="/register" className="footer-event-cta">GET YOUR TICKET <ArrowUpRight size={15}/></a></div>
       </div>
       <div className="footer-statement">BUILDING<br/><em>BEYOND SURVIVAL.</em></div>
       <div className="footer-bottom"><span>© 2027 EVOLVE BUSINESS SUMMIT</span><span>ALL EVENT DETAILS SUBJECT TO OFFICIAL CONFIRMATION</span><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={16}/></a></div>
